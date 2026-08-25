@@ -1,17 +1,19 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Rastko Andonov | Coming Soon">
+  <main class="wip-container">
+    <div class="wip-card">
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        Construction Mode
+      </div>
+      <h1>rastkoandonov.com</h1>
+      <p>Building a new website. Check back soon!</p>
+      <div class="social-hints">
+        <span class="hint">GitHub repo is public</span>
+      </div>
+    </div>
+  </main>
+</Layout>
