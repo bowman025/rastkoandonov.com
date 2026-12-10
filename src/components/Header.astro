@@ -1,16 +1,116 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  name?: string;
+}
+
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Blog", href: "/blog" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
+];
+
+// Normalize trailing slashes so active link highlighting works reliably
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header>
-  <ThemeToggle />
+  <div class="header-inner">
+    <div class="header-top">
+      <a href="/" class="site-title">
+        Rastko Andonov
+      </a>
+    </div>
+
+    <div class="header-bottom">
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          {navItems.map(({ label, href }) => {
+            const isActive =
+              href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+
+            return (
+              <li>
+                <a
+                  href={href}
+                  class:list={["nav-link", { active: isActive }]}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <ThemeToggle />
+    </div>
+  </div>
 </header>
 
 <style>
   header {
-    width: 100%;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--text-color) 12%, transparent);
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .header-inner {
+    max-width: 95ch;
+    margin: 0 auto;
     display: flex;
-    justify-content: flex-end;
-    padding: 1rem 0.5rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .header-bottom {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--text-color) 70%, transparent);
+    text-decoration: none;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text-color);
+  }
+
+  .nav-link.active {
+    color: var(--text-color);
+    font-weight: 600;
+    border-bottom-color: var(--accent-color);
   }
 </style>

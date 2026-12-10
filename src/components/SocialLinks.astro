@@ -1,18 +1,9 @@
 ---
-interface Props {
-  githubUrl?: string;
-  linkedinUrl?: string;
-}
-
-const {
-  githubUrl = "https://github.com/bowman025",
-  linkedinUrl = "https://www.linkedin.com/in/rastko-andonov-585372367/",
-} = Astro.props;
 ---
 
 <nav class="social-links" aria-label="Social profiles">
   <a
-    href={githubUrl}
+    href="https://github.com/bowman025"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="GitHub"
@@ -20,9 +11,9 @@ const {
   >
     <svg
       aria-hidden="true"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      viewBox="0 0 26 26"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
@@ -35,7 +26,7 @@ const {
   </a>
 
   <a
-    href={linkedinUrl}
+    href="https://www.linkedin.com/in/rastko-andonov-585372367/"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="LinkedIn"
@@ -43,9 +34,9 @@ const {
   >
     <svg
       aria-hidden="true"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      viewBox="0 0 26 26"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
