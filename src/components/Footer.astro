@@ -1,0 +1,32 @@
+---
+import SocialLinks from "./SocialLinks.astro";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="footer-inner">
+    <p class="copyright">&copy; {currentYear} Rastko Andonov</p>
+    <SocialLinks />
+  </div>
+</footer>
+
+<style>
+  footer {
+    width: 100%;
+    border-top: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+    padding: 1rem 0.5rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .copyright {
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--text-color) 70%, transparent);
+  }
+</style>

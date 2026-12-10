@@ -1,0 +1,125 @@
+---
+---
+
+<button id="themeToggle" aria-label="Theme: Auto" title="Theme: Auto">
+  <svg
+    class="icon auto"
+    aria-hidden="true"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <rect x="2" y="3" width="20" height="14" rx="2" />
+    <path d="M8 21h8M12 17v4" />
+  </svg>
+
+  <svg
+    class="icon sun"
+    aria-hidden="true"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+
+  <svg
+    class="icon moon"
+    aria-hidden="true"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+</button>
+
+<style>
+  #themeToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 0.5rem;
+    color: var(--text-color);
+  }
+
+  #themeToggle:hover {
+    background-color: color-mix(in srgb, var(--text-color) 10%, transparent);
+  }
+
+  .icon {
+    display: none;
+  }
+
+  :global(:root:not([data-theme])) .auto {
+    display: block;
+  }
+
+  :global([data-theme="light"]) .sun {
+    display: block;
+  }
+
+  :global([data-theme="dark"]) .moon {
+    display: block;
+  }
+</style>
+
+<script is:inline>
+  const setupToggle = () => {
+    const btn = document.getElementById("themeToggle");
+    if (!btn) return;
+
+    const updateLabel = (theme) => {
+      const label = theme ? `Theme: ${theme}` : "Theme: Auto";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    };
+
+    updateLabel(document.documentElement.dataset.theme);
+
+    btn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.dataset.theme;
+      const next = !current ? "light" : current === "light" ? "dark" : null;
+
+      root.classList.add("theme-transition");
+
+      if (next) {
+        root.dataset.theme = next;
+        localStorage.setItem("theme", next);
+      } else {
+        delete root.dataset.theme;
+        localStorage.removeItem("theme");
+      }
+
+      updateLabel(next);
+
+      window.setTimeout(() => {
+        root.classList.remove("theme-transition");
+      }, 300);
+    });
+  };
+
+  setupToggle();
+  document.addEventListener("astro:after-swap", setupToggle);
+</script>
