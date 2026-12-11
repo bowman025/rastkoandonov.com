@@ -1,22 +1,27 @@
 ---
-import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
 interface Props {
-  title: string;
+  title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title = "Your Name — Developer & Writer",
+  description = "Personal portfolio, projects, and technical writing.",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
     <title>{title}</title>
+
     <script is:inline>
       const applyTheme = () => {
         const saved = localStorage.getItem("theme");
@@ -32,8 +37,22 @@ const { title } = Astro.props;
     </script>
   </head>
   <body>
-    <Header />
-    <slot />
-    <Footer />
+    <Header name="Your Name" />
+
+    <main class="page-main">
+      <slot />
+    </main>
+
+    <Footer name="Your Name" />
   </body>
 </html>
+
+<style>
+  .page-main {
+    width: 100%;
+    max-width: 110ch;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 3.5rem;
+    box-sizing: border-box;
+  }
+</style>
