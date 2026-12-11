@@ -1,0 +1,87 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Message Sent — Rastko Andonov">
+  <section class="thanks-card">
+    <div class="icon-badge" aria-hidden="true">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </div>
+
+    <h1>Message received!</h1>
+    <p>
+      Thanks for reaching out. Your message has been forwarded to my inbox, and
+      I’ll get back to you as soon as I can.
+    </p>
+
+    <div class="actions">
+      <a href="/" class="btn-primary">
+        Back to Home
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .thanks-card {
+    background-color: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+    border-radius: 0.75rem;
+    padding: 2rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .icon-badge {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--accent-color) 15%, transparent);
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--text-color) 80%, transparent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn-primary {
+    padding: 0.55rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background-color: var(--accent-color);
+    color: #ffffff;
+  }
+</style>
