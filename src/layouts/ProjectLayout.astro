@@ -1,0 +1,160 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Layout from "./Layout.astro";
+
+interface Props {
+  project: CollectionEntry<"portfolio">;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, repoUrl, demoUrl } = project.data;
+---
+
+<Layout title={`${title} — Portfolio`}>
+  <article class="project-detail">
+    <header class="project-header">
+      <a href="/portfolio" class="back-link">
+        &larr; Back to Portfolio
+      </a>
+      <h1>{title}</h1>
+      <p class="project-summary">{summary}</p>
+
+      <ul class="tech-tags" aria-label="Technologies used">
+        {stack.map((tech: any) => (
+          <li>{tech}</li>
+        ))}
+      </ul>
+
+      <div class="project-links">
+        {demoUrl && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            Live Demo
+          </a>
+        )}
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          GitHub Repository
+        </a>
+      </div>
+    </header>
+
+    <div class="readme-body">
+      <slot />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .project-detail {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+    line-height: 1.65;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted, #555);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--accent-color, currentColor);
+  }
+
+  .project-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--text-muted, #666) 30%, transparent);
+  }
+
+  .project-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+  }
+
+  .project-summary {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    color: var(--text-muted, #555);
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+
+  .tech-tags li {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 4px;
+    background-color: var(--surface-color, rgba(127, 127, 127, 0.12));
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .project-links a {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background-color: var(--accent-color, #0056b3);
+    color: var(--bg-color, #ffffff);
+  }
+
+  .btn-secondary {
+    color: var(--text-color, #1a1a1a);
+    border: 1px solid
+      color-mix(in srgb, var(--text-muted, #666) 35%, transparent);
+  }
+
+  /* Style rendered Markdown inside <slot /> */
+  .readme-body :global(h2) {
+    margin: 2rem 0 0.75rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--text-muted, #666) 25%, transparent);
+  }
+
+  .readme-body :global(h3) {
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .readme-body :global(pre) {
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    background-color: var(--surface-color, #1e1e1e);
+  }
+
+  .readme-body :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+</style>
