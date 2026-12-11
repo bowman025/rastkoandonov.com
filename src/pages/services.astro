@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const services = [
+  {
+    title: "Web Development",
+    detail:
+      "Fast, accessible websites and web applications built with modern standards.",
+  },
+  {
+    title: "Backend & API Engineering",
+    detail:
+      "Reliable Go services, database schema design, and event-driven workers.",
+  },
+];
+---
+
+<Layout title="Services — Rastko Andonov">
+  <h1>Services</h1>
+  <p>Ways we can work together.</p>
+
+  <div class="services-list">
+    {services.map((s) => (
+      <section class="service-item">
+        <h2>{s.title}</h2>
+        <p>{s.detail}</p>
+      </section>
+    ))}
+  </div>
+  <p>
+    <a href="/contact">Reach out to discuss a project &rarr;</a>
+  </p>
+</Layout>
+
+<style>
+  .services-list {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .service-item {
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background-color: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+  }
+  .service-item h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+  }
+  .service-item p {
+    margin: 0;
+    color: color-mix(in srgb, var(--text-color) 80%, transparent);
+  }
+  a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+  }
+</style>
