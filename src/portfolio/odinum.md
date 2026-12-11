@@ -150,8 +150,3 @@ npx prisma db push --url "postgresql://your_user:pass@localhost:5432/project_odi
 # Run the full suite sweep
 pnpm test
 ```
-
-## Contributing
-
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page if you want to contribute.
-If you'd like to submit a change, please fork the repository and open a pull request with a clear description of your updates.
