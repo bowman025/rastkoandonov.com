@@ -1,0 +1,590 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const skills = [
+  {
+    category: "Programming Languages",
+    items: "Go, JavaScript, Python, SQL, TypeScript.",
+  },
+  { category: "Markup & Style Sheet Languages", items: "CSS, HTML, Markdown." },
+  {
+    category: "Frameworks & Libraries",
+    items: "Express, React, React Router, Socket.io, Zod, Zustand.",
+  },
+  {
+    category: "Tools",
+    items: "Docker, Git, Node, Prisma, PostgreSQL, RabbitMQ.",
+  },
+  { category: "Testing Suites", items: "Jest, SuperTest, Vitest." },
+  {
+    category: "Professional",
+    items:
+      "Cross-functional Communication, Data Processing, LLM Output Evaluation.",
+  },
+];
+
+const projects = [
+  {
+    title: "Odinum (Project: Odin-Book)",
+    subtitle: "Full-Stack Social Platform",
+    demoUrl: "https://odinum.netlify.app/",
+    repoUrl: "https://github.com/bowman025/project-odin-book",
+    highlights: [
+      {
+        lead: "Architected a TypeScript monorepo application",
+        detail:
+          "using pnpm workspaces to separate concerns across a React 19 frontend, Express backend, Prisma package, and shared validation layers.",
+      },
+      {
+        lead: "Designed a cross-stack validation firewall",
+        detail:
+          "by publishing shared Zod schemas to an isolated workspace package, enforcing end-to-end type safety and automated input sanitization across client and server.",
+      },
+      {
+        lead: "Engineered a bidirectional real-time communication layer",
+        detail:
+          "using Socket.io to manage stateful user connections, deliver zero-latency chat messaging, and handle network drops via custom reconnection hooks.",
+      },
+      {
+        lead: "Developed an automated Ephemeral Sandbox pattern",
+        detail:
+          "for recruiter guest sessions, utilizing JIT Prisma transactions to isolate guest data and clear expired database records older than 6 hours.",
+      },
+      {
+        lead: "Optimized client UX against serverless cold starts",
+        detail:
+          "by building a lazy router initialization pattern in React Router 7 that defers routing hydration until an automated polling loop confirms API availability.",
+      },
+    ],
+  },
+  {
+    title: "FindEm (Project: Where's Waldo)",
+    subtitle: "Full-Stack Photo-Tagging App",
+    demoUrl: "https://project-wheres-waldo.netlify.app/",
+    repoUrl: "https://github.com/bowman025/project-wheres-waldo",
+    highlights: [
+      {
+        lead: "Built a cheat-proof photo-tagging game",
+        detail:
+          "using an npm workspaces monorepo with a React frontend and an Express 5 backend server.",
+      },
+      {
+        lead: "Implemented secure server-side coordinate validation",
+        detail:
+          "and gameplay timing via Prisma and PostgreSQL to eliminate client-side manipulation.",
+      },
+      {
+        lead: "Designed a custom internal developer tool",
+        detail:
+          "(Coordinate Picker) to map character bounds and automate database seeding.",
+      },
+      {
+        lead: "Maintained high backend code quality",
+        detail:
+          "by writing integration and unit test suites running on Jest and SuperTest.",
+      },
+    ],
+  },
+  {
+    title: "imgStack (Project: File Uploader)",
+    subtitle: "Image Cloud Storage App",
+    demoUrl: "https://project-file-uploader-vwqu.onrender.com/",
+    repoUrl: "https://github.com/bowman025/project-file-uploader",
+    highlights: [
+      {
+        lead: "Developed a cloud-backed storage application",
+        detail: "using Node.js, Express 5, and EJS server-side templating.",
+      },
+      {
+        lead: "Engineered a secure data lifecycle management system",
+        detail:
+          "that automatically purges orphaned media assets from Cloudinary upon database folder deletion.",
+      },
+      {
+        lead: "Implemented time-limited folder sharing",
+        detail:
+          "allowing users to generate public, expiring access keys (1–30 days) utilizing PostgreSQL and Prisma 7.",
+      },
+      {
+        lead: "Secured user workflows",
+        detail:
+          "by integrating Passport.js (local strategy) authentication with bcrypt hashing and protecting HTTP headers via Helmet middleware.",
+      },
+    ],
+  },
+];
+
+const certifications = [
+  {
+    title: "Python & Go Backend Path",
+    org: "Boot.dev",
+    orgUrl: "https://www.boot.dev/paths/backend?tech=python-golang",
+    profileUrl: "https://www.boot.dev/u/rastko",
+    datetime: "2026",
+    description:
+      "Novice to expert backend architecture program covering computer science fundamentals, data structures, algorithms, HTTP, web security, Python, Go, SQL, Docker containers, and message broker architectures (RabbitMQ).",
+  },
+  {
+    title: "Full-Stack JavaScript Path",
+    org: "The Odin Project",
+    orgUrl: "https://www.theodinproject.com/paths/full-stack-javascript",
+    datetime: "2026",
+    description:
+      "Intensive open-source curriculum covering foundational to advanced HTML, CSS, JavaScript, React, Node.js, Express REST APIs, and database management via Prisma.",
+  },
+  {
+    title: "Project Cycle Management",
+    org: "Tara International Consulting",
+    orgUrl: "https://taraic.eu/",
+    datetime: "2010",
+    description:
+      "In-depth training on how to plan, fund, run, and evaluate projects across their full lifecycle—from initial idea and needs assessment to implementation, monitoring, and closure.",
+  },
+];
+---
+
+<Layout title="Resume — Rastko Andonov">
+  <article class="resume" aria-labelledby="resume-name">
+    <header class="resume-header">
+      <h1 id="resume-name">Rastko Andonov</h1>
+      <address class="resume-contact">
+        <span>Sombor, Serbia</span>
+        <a href="tel:+381631676770">+381631676770</a>
+        <a href="mailto:rastko.andonov@gmail.com">rastko.andonov@gmail.com</a>
+        <a
+          href="https://github.com/bowman025"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/rastko-andonov-585372367"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+      </address>
+
+      <div class="resume-actions no-print">
+        <a
+          href="/resume/Rastko-Andonov-Resume.pdf"
+          download="Rastko-Andonov-Resume.pdf"
+          class="print-btn"
+        >
+          <svg
+            xmlns="http://w3.org"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download</span>
+        </a>
+      </div>
+    </header>
+
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Professional Summary</h2>
+      <p>
+        Adaptable and analytical Full-Stack Web Developer with a background in
+        electrical engineering and over a decade of translation,
+        enterprise-grade localization, data processing and LLM evaluation
+        experience. Leveraging a rigorous self-directed mastery of JavaScript,
+        TypeScript, Go and modern backend architectures to build scalable,
+        production-ready web applications.
+      </p>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills Matrix</h2>
+      <dl class="skills-list">
+        {skills.map(({ category, items }) => (
+          <div class="skills-row">
+            <dt>{category}</dt>
+            <dd>{items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="ai-heading">
+      <h2 id="ai-heading">AI Integration and Workflows</h2>
+      <ul>
+        <li>
+          <b>Agentic Frameworks:</b> Utilizing Opencode and custom agent setups
+          locally to accelerate software development workflows, configuring
+          declarative structures (<code>AGENTS.md</code>, <code>SKILL.md</code>)
+          to guide autonomous execution.
+        </li>
+        <li>
+          <b>Architecture &amp; Protocols:</b> Solid technical foundation in
+          Model Context Protocol (MCP) implementations and Retrieval-Augmented
+          Generation (RAG) paradigms, focusing on connecting data contexts
+          securely to LLM workflows.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="portfolio-heading">
+      <h2 id="portfolio-heading">Portfolio Highlights</h2>
+      <p class="resume-note">
+        * To view my complete portfolio, please visit my{" "}
+        <a
+          href="https://github.com/bowman025"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub profile
+        </a>
+        .
+      </p>
+
+      {projects.map((project) => (
+        <article class="resume-entry">
+          <header class="entry-header">
+            <h3>{project.title}</h3>
+            <p class="entry-meta">
+              <i>{project.subtitle}</i> |{" "}
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo
+              </a>{" "}
+              |{" "}
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </p>
+          </header>
+          <ul>
+            {project.highlights.map(({ lead, detail }) => (
+              <li>
+                <b>{lead}</b> {detail}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading">
+        Certifications &amp; Continuing Education
+      </h2>
+
+      {certifications.map((cert) => (
+        <article class="resume-entry">
+          <header class="entry-header">
+            <h3>{cert.title}</h3>
+            <p class="entry-meta">
+              <a href={cert.orgUrl} target="_blank" rel="noopener noreferrer">
+                {cert.org}
+              </a>
+              {cert.profileUrl && (
+                <>
+                  {" "}
+                  (
+                  <a
+                    href={cert.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Profile
+                  </a>
+                  )
+                </>
+              )}{" "}
+              | <time datetime={cert.datetime}>{cert.datetime}</time>
+            </p>
+          </header>
+          {cert.description && (
+            <ul>
+              <li>{cert.description}</li>
+            </ul>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Technical Experiences</h2>
+
+      <article class="resume-entry">
+        <header class="entry-header">
+          <h3>Linguistic Evaluator &amp; AI Specialist</h3>
+          <p class="entry-meta">
+            <i>Freelance Vendor (Remote)</i> |{" "}
+            <time datetime="2025-05">May 2025</time> – Present
+          </p>
+        </header>
+        <ul>
+          <li>
+            <b>Evaluate AI-generated content</b> (LLM responses, subtitles, and
+            overdubs) for technical accuracy, logic, and natural localized flow.
+          </li>
+          <li>
+            <b>Identify, document and mitigate contextual errors</b> and AI
+            "hallucinations" in machine-generated language to optimize model
+            performance.
+          </li>
+          <li>
+            <b>Execute comparative analyses</b> of linguistic datasets to ensure
+            rigorous data standards and high structural integrity.
+          </li>
+        </ul>
+      </article>
+
+      <article class="resume-entry">
+        <header class="entry-header">
+          <h3>Localization &amp; Data Operations Specialist</h3>
+          <p class="entry-meta">
+            <i>Large Enterprise Client (Remote)</i> |{" "}
+            <time datetime="2013-10">Oct 2013</time> –{" "}
+            <time datetime="2025-05">May 2025</time>
+          </p>
+        </header>
+        <ul>
+          <li>
+            <b>Performed localized content adaptation</b> for a major corporate
+            client, ensuring consistent brand voice and adherence to enterprise
+            style guides.
+          </li>
+          <li>
+            <b>Researched and verified</b> varied terminology daily to
+            seamlessly bridge linguistic and technical gaps in system workflows.
+          </li>
+          <li>
+            <b>Surpassed high-volume output targets (KPIs)</b> consistently
+            while maintaining a high accuracy rating in data-sensitive,
+            fast-paced environments.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="other-history-heading">
+      <h2 id="other-history-heading">Other Professional History</h2>
+      <ul>
+        <li>
+          <b>Blogger &amp; News Writer</b> | <i>eSports Universe (Serbia)</i>{" "}
+          <time datetime="2012">2012</time> – <time datetime="2013">2013</time>
+        </li>
+        <li>
+          <b>English Language Teacher</b> | <i>Jovan Grčić Milenko (Serbia)</i>{" "}
+          <time datetime="2010">2010</time> – <time datetime="2012">2012</time>
+        </li>
+        <li>
+          <b>Translator &amp; Assistant to the Director</b> |{" "}
+          <i>Tara International Consulting (Serbia)</i>{" "}
+          <time datetime="2009">2009</time> – <time datetime="2010">2010</time>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <ul>
+        <li>
+          <b>
+            Bachelor of Arts (BA) with Honors in English Language and Literature
+          </b>{" "}
+          | <i>Faculty of Philosophy, University of Novi Sad, Serbia</i>
+        </li>
+        <li>
+          <b>Secondary School Diploma in Audio and Video Engineering</b> |{" "}
+          <i>Secondary School of Electrical Engineering, Novi Sad, Serbia</i>
+        </li>
+      </ul>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .resume {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+    color: var(--text-color, #1a1a1a);
+    line-height: 1.6;
+  }
+
+  .resume-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--text-muted, #666) 30%, transparent);
+  }
+
+  .resume-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 0.75rem;
+    font-style: normal;
+    font-size: 0.95rem;
+    color: var(--text-muted, #555);
+  }
+
+  .resume-contact > *:not(:last-child)::after {
+    content: "|";
+    margin-left: 0.75rem;
+    opacity: 0.5;
+  }
+
+  .resume a {
+    color: var(--accent-color, #0056b3);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .resume-actions {
+    margin-top: 1.1rem;
+  }
+
+  .resume a.print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-color, #1a1a1a);
+    background-color: var(--surface-color, rgba(127, 127, 127, 0.12));
+    border: 1px solid
+      color-mix(in srgb, var(--text-muted, #666) 35%, transparent);
+    border-radius: 6px;
+    transition:
+      border-color 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .resume a.print-btn:hover {
+    border-color: var(--accent-color, currentColor);
+  }
+
+  .resume a.print-btn:active {
+    transform: translateY(1px);
+  }
+
+  .resume section {
+    margin-bottom: 2rem;
+  }
+
+  .resume h2 {
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.3rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid var(--accent-color, currentColor);
+  }
+
+  .resume p {
+    margin: 0 0 0.75rem;
+  }
+
+  .resume-note {
+    font-size: 0.92rem;
+    color: var(--text-muted, #555);
+  }
+
+  /* Skills Matrix (<dl>) */
+  .skills-list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+  }
+
+  .skills-row {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 0.5rem 1rem;
+  }
+
+  .skills-row dt {
+    font-weight: 700;
+  }
+
+  .skills-row dd {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .skills-row {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+
+  /* Entries (Portfolio, Certifications, Experience) */
+  .resume-entry {
+    margin-bottom: 1.35rem;
+  }
+
+  .resume-entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .entry-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .entry-meta {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted, #555);
+  }
+
+  .resume ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .resume li {
+    margin-bottom: 0.35rem;
+  }
+
+  .resume code {
+    font-size: 0.9em;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    background-color: var(--surface-color, rgba(127, 127, 127, 0.12));
+  }
+</style>
