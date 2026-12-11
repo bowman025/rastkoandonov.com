@@ -1,10 +1,18 @@
+---
+title: "Blabber"
+summary: "A real-time messaging app built with Socket.io."
+stack: ["JavaScript", "React 19", "Express", "Prisma", "Socket.io"]
+repoUrl: "https://github.com/bowman025/project-messaging-app"
+demoUrl: "https://project-messaging-app.netlify.app/"
+featured: true
+order: 2
+---
+
 # Blabber (Project: Messaging App)
 
 A full-stack real-time messaging application built as a practice project for [The Odin Project](https://www.theodinproject.com/lessons/nodejs-messaging-app).
 
 The goal was to design and implement a production-style messaging system with **real-time updates, optimistic UI, and a clean separation between transport, state, and persistence layers**.
-
----
 
 ## 🚀 Key Highlights
 
@@ -16,8 +24,6 @@ The goal was to design and implement a production-style messaging system with **
 - Presence and typing indicators with real-time synchronization
 - Secure image uploads via signed Cloudinary flows
 - Monorepo architecture with shared packages
-
----
 
 ## 🧠 Architecture Overview
 
@@ -48,8 +54,6 @@ The application uses a **hybrid REST + WebSocket model**:
   - Global state split by domain (auth, conversations, messages, presence, typing)
   - Synchronization between REST data and WebSocket events
 
----
-
 ## 🔄 Real-Time Event Model
 
 Core socket events:
@@ -65,8 +69,6 @@ Core socket events:
 - Presence and typing are **ephemeral (in-memory)**
 - Messages are persisted before broadcast for consistency
 - Optimistic UI ensures low-latency UX
-
----
 
 ## ⚙️ Engineering Decisions
 
@@ -94,8 +96,6 @@ State is split into domain-specific stores:
 - presence (online users)
 - typing (ephemeral state)
 
----
-
 ## 🧩 Features
 
 - JWT authentication (Passport.js local strategy)
@@ -107,8 +107,6 @@ State is split into domain-specific stores:
 - Conversation management (leave/delete)
 - Dark/light theme toggle
 - Rate limiting on authentication endpoints
-
----
 
 ## 🏗️ Tech Stack
 
@@ -122,8 +120,6 @@ State is split into domain-specific stores:
   - `packages/zod-schemas`
   - `packages/eslint-config`
 
----
-
 ### Backend (`apps/server`)
 
 - Node.js + Express (ESM)
@@ -135,8 +131,6 @@ State is split into domain-specific stores:
 - Cloudinary
 - Helmet + express-rate-limit
 
----
-
 ### Frontend (`apps/client`)
 
 - React + Vite
@@ -146,15 +140,11 @@ State is split into domain-specific stores:
 - react-hook-form + Zod
 - date-fns, clsx
 
----
-
 ### Shared Packages
 
 - `packages/db` — Prisma schema, client, migrations, seed
 - `packages/zod-schemas` — shared validation schemas
 - `packages/eslint-config` — shared lint config
-
----
 
 ## 📁 Project Structure
 
@@ -172,8 +162,6 @@ project-messaging-app/
 └── netlify.toml
 ```
 
----
-
 ## ⚠️ Known Limitations
 
 - Single-instance Socket.io (no Redis adapter for scaling)
@@ -181,8 +169,6 @@ project-messaging-app/
 - No strict ordering guarantees beyond timestamps
 - No end-to-end encryption
 - No offline message queueing
-
----
 
 ## 🧪 Local Development
 
@@ -220,8 +206,6 @@ CLOUDINARY_API_SECRET=your_api_secret
 VITE_API_URL=
 ```
 
----
-
 ### Database Setup
 
 ```bash
@@ -230,15 +214,11 @@ npm run db:migrate
 npm run db:seed
 ```
 
----
-
 ### Development
 
 ```bash
 npm run dev
 ```
-
----
 
 ### Testing
 
@@ -246,15 +226,11 @@ npm run dev
 npm test
 ```
 
----
-
 ## 🚀 Deployment
 
 - Frontend: Netlify
 - Backend: Render
 - Database: Neon (PostgreSQL)
-
----
 
 ## 📌 Summary
 
@@ -264,7 +240,5 @@ This project focuses on building a **real-time messaging system** with emphasis 
 - client/server synchronization
 - low-latency user experience
 - clean separation of concerns
-
----
 
 Built as part of **The Odin Project** curriculum as a hands-on exploration of real-time systems in a modern full-stack JavaScript environment.

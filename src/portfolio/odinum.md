@@ -1,3 +1,13 @@
+---
+title: "Odinum"
+summary: "A full-stack social network built with TypeScript, React, and Node.js."
+stack: ["TypeScript", "React 19", "Express", "Prisma", "Socket.io", "Zod"]
+repoUrl: "https://github.com/bowman025/project-odin-book"
+demoUrl: "https://odinum.netlify.app/"
+featured: true
+order: 1
+---
+
 # Odinum (Project: Odin-Book)
 
 Odinum is a full-stack, real-time social networking platform built with a **TypeScript Monorepo architecture**. It’s a portfolio project built as the final project in [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-odin-book) Node.js course.

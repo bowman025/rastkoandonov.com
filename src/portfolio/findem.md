@@ -1,3 +1,13 @@
+---
+title: "FindEm"
+summary: "A full-stack photo tagging app inspired by Where's Waldo."
+stack: ["JavaScript", "React 19", "Express", "Prisma", "PostgreSQL"]
+repoUrl: "https://github.com/bowman025/project-wheres-waldo"
+demoUrl: "https://project-wheres-waldo.netlify.app/"
+featured: true
+order: 3
+---
+
 # FindEm (Project: Where's Waldo)
 
 A full-stack photo tagging game where players find hidden characters in detailed scenes. Built as part of [The Odin Project](https://www.theodinproject.com/lessons/nodejs-where-s-waldo-a-photo-tagging-app) curriculum.
