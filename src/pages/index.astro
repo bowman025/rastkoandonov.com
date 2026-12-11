@@ -2,8 +2,123 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Rastko Andonov">
-  <main>
-    <h1>Welcome!</h1>
-  </main>
+<Layout title="Rastko Andonov — Home">
+  <section class="hero">
+    <!-- Optional: drop your C64 headshot in /public/avatar.png -->
+    <!-- <img src="/avatar.png" alt="Your Name" width="96" height="96" class="avatar" /> -->
+    <h1>Hi, I'm Rastko Andonov.</h1>
+    <p class="lead">
+      Software developer building clean web tools, backend services, and CLI
+      apps. Welcome to my corner of the internet.
+    </p>
+    <div class="cta-row">
+      <a href="/portfolio" class="btn-primary">
+        View Projects
+      </a>
+      <a href="/contact" class="btn-secondary">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Featured Work</h2>
+      <a href="/portfolio">All projects &rarr;</a>
+    </div>
+    <article class="card">
+      <h3>
+        <a href="/portfolio">NBA Live Score CLI</a>
+      </h3>
+      <p>
+        Real-time terminal score tracker built with Go, Bubble Tea, PostgreSQL,
+        and RabbitMQ.
+      </p>
+    </article>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    margin-bottom: 3rem;
+  }
+
+  .avatar {
+    border-radius: 0.75rem;
+    image-rendering: pixelated; /* Keeps 8-bit/C64 pixel edges razor sharp */
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--text-color) 80%, transparent);
+    margin: 0 0 1.5rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.55rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+  }
+
+  .btn-secondary {
+    border: 1px solid color-mix(in srgb, var(--text-color) 20%, transparent);
+    color: var(--text-color);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+  }
+
+  .section-header a {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    text-decoration: none;
+  }
+
+  .card {
+    background-color: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  .card h3 {
+    margin: 0 0 0.4rem;
+  }
+
+  .card h3 a {
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  .card p {
+    margin: 0;
+    color: color-mix(in srgb, var(--text-color) 75%, transparent);
+    line-height: 1.5;
+  }
+</style>

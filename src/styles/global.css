@@ -81,10 +81,16 @@ h6 {
 :root {
   color-scheme: light dark;
 
-  --bg-color: light-dark(#ffffff, #121212);
-  --surface-color: light-dark(#f4f4f5, #1e1e1e);
-  --text-color: light-dark(#18181b, #f4f4f5);
-  --accent-color: light-dark(#2563eb, #60a5fa);
+  --bg-color: light-dark(#ffffff, #0e1410);
+  --surface-color: light-dark(#f4f7f5, #161f19);
+  --text-color: light-dark(#111813, #edf2ef);
+  --text-muted: light-dark(#526056, #96a69b);
+
+  --accent-color: light-dark(#1b5e3a, #4cc38a);
+  --accent-on-fill: light-dark(#ffffff, #09170f);
+  --accent-text: light-dark(#175232, #5ed19a);
+  --accent-border: light-dark(#247a4c, #3da874);
+  --accent-subtle: light-dark(#e6f3ec, #152b20);
 }
 
 :root[data-theme="light"] {
@@ -139,7 +145,7 @@ body {
     Cantarell,
     sans-serif;
   background-color: var(--bg-color);
-  color: var(--text-main);
+  color: var(--text-color);
   height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
