@@ -101,7 +101,7 @@ h6 {
   color-scheme: dark;
 }
 
-root.theme-wiping::view-transition-old(root),
+:root.theme-wiping::view-transition-old(root),
 :root.theme-wiping::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
@@ -114,6 +114,22 @@ root.theme-wiping::view-transition-old(root),
 
 :root.theme-wiping::view-transition-old(root) {
   z-index: 1;
+}
+
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+  background-color: light-dark(var(--shiki-light-bg), var(--shiki-dark-bg));
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
 }
 
 @keyframes theme-wipe {
