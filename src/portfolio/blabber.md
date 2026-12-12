@@ -1,7 +1,16 @@
 ---
 title: "Blabber"
 summary: "A real-time messaging app built with Socket.io."
-stack: ["JavaScript", "React 19", "Express", "Prisma", "Socket.io"]
+stack:
+  [
+    "JavaScript",
+    "React",
+    "React Router",
+    "Node.js",
+    "Express",
+    "Prisma",
+    "Socket.io",
+  ]
 repoUrl: "https://github.com/bowman025/project-messaging-app"
 demoUrl: "https://project-messaging-app.netlify.app/"
 featured: true

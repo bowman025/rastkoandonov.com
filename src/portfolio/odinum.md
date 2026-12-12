@@ -1,7 +1,18 @@
 ---
 title: "Odinum"
 summary: "A full-stack social network built with TypeScript, React, and Node.js."
-stack: ["TypeScript", "React 19", "Express", "Prisma", "Socket.io", "Zod"]
+stack:
+  [
+    "TypeScript",
+    "React",
+    "React Router",
+    "Node.js",
+    "Express",
+    "Prisma",
+    "Socket.io",
+    "Zod",
+    "Zustand",
+  ]
 repoUrl: "https://github.com/bowman025/project-odin-book"
 demoUrl: "https://odinum.netlify.app/"
 featured: true

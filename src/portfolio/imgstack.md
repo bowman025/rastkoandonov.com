@@ -1,7 +1,7 @@
 ---
 title: "imgStack"
 summary: "A small Google Drive-inspired image storage app."
-stack: ["JavaScript", "React 19", "Express", "Prisma", "PostgreSQL", "EJS"]
+stack: ["JavaScript", "Node.js", "Express", "Prisma", "PostgreSQL", "EJS"]
 repoUrl: "https://github.com/bowman025/project-file-uploader"
 demoUrl: "https://project-file-uploader-vwqu.onrender.com/"
 featured: true

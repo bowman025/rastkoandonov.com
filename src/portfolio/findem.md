@@ -1,7 +1,16 @@
 ---
 title: "FindEm"
 summary: "A full-stack photo tagging app inspired by Where's Waldo."
-stack: ["JavaScript", "React 19", "Express", "Prisma", "PostgreSQL"]
+stack:
+  [
+    "JavaScript",
+    "React",
+    "React Router",
+    "Node.js",
+    "Express",
+    "Prisma",
+    "PostgreSQL",
+  ]
 repoUrl: "https://github.com/bowman025/project-wheres-waldo"
 demoUrl: "https://project-wheres-waldo.netlify.app/"
 featured: true
