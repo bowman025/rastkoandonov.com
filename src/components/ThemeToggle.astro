@@ -5,6 +5,7 @@
   id="themeToggle"
   type="button"
   aria-label="Toggle color theme"
+  aria-pressed="false"
   title="Toggle color theme"
 >
   <svg
@@ -44,16 +45,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
     border: 0;
-    background: none;
+    background: transparent;
     cursor: pointer;
-    padding: 0.4rem;
-    border-radius: 0.5rem;
-    color: var(--text-color);
+    padding: var(--space-3xs);
+    border-radius: var(--space-3xs);
+    color: var(--text-primary);
+    transition: background-color 180ms ease;
   }
 
   #themeToggle:hover {
-    background-color: color-mix(in srgb, var(--text-color) 10%, transparent);
+    background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
   }
 
   .icon {
@@ -79,14 +83,28 @@
       display: block;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    #themeToggle {
+      transition: none;
+    }
+  }
 </style>
 
 <script is:inline>
-  const setupToggle = () => {
-    const btn = document.getElementById("themeToggle");
-    if (!btn) return;
+  (() => {
+    const syncPressedState = (btn) => {
+      const root = document.documentElement;
+      const osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark =
+        root.dataset.theme === "dark" || (!root.dataset.theme && osDark);
+      btn.setAttribute("aria-pressed", String(isDark));
+    };
 
-    btn.addEventListener("click", () => {
+    const handleToggleClick = (e) => {
+      const btn = e.currentTarget;
+      if (!(btn instanceof HTMLElement)) return;
+
       const root = document.documentElement;
       const osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       const currentlyDark =
@@ -103,12 +121,14 @@
           root.dataset.theme = next;
           localStorage.setItem("theme", next);
         }
+        syncPressedState(btn);
       };
 
-      if (
-        !document.startViewTransition ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (!document.startViewTransition || prefersReducedMotion) {
         applyChange();
         return;
       }
@@ -129,10 +149,31 @@
       const transition = document.startViewTransition(applyChange);
       transition.finished.finally(() => {
         root.classList.remove("theme-wiping");
+        root.style.removeProperty("--x");
+        root.style.removeProperty("--y");
+        root.style.removeProperty("--r");
       });
-    });
-  };
+    };
 
-  setupToggle();
-  document.addEventListener("astro:after-swap", setupToggle);
+    const setupToggle = () => {
+      const btn = document.getElementById("themeToggle");
+      if (!btn) return;
+
+      syncPressedState(btn);
+
+      if (btn.dataset.themeBound === "true") return;
+      btn.dataset.themeBound = "true";
+      btn.addEventListener("click", handleToggleClick);
+    };
+
+    setupToggle();
+    document.addEventListener("astro:after-swap", setupToggle);
+    document.addEventListener("astro:page-load", setupToggle);
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", () => {
+        const btn = document.getElementById("themeToggle");
+        if (btn) syncPressedState(btn);
+      });
+  })();
 </script>
