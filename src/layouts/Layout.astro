@@ -51,9 +51,12 @@ const canonicalURL = Astro.site
       };
 
       applyTheme();
-      document.addEventListener("astro:before-swap", (e) => {
-        applyTheme(e.newDocument.documentElement);
-      });
+      if (!window.__themeSwapBound) {
+        window.__themeSwapBound = true;
+        document.addEventListener("astro:before-swap", (e) => {
+          applyTheme(e.newDocument.documentElement);
+        });
+      }
     </script>
   </head>
   <body>

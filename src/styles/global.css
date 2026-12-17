@@ -258,6 +258,7 @@
     background-color: var(--bg-color);
     color: var(--text-primary);
     min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 1fr;
@@ -395,5 +396,9 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none;
+  }
+
+  .skip-link {
+    transition: none;
   }
 }
