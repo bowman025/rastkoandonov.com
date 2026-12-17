@@ -1,33 +1,195 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
+import { NAV_ITEMS } from "../data/navigation";
 
 const currentYear = new Date().getFullYear();
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<footer>
-  <div class="footer-inner">
-    <p class="copyright">&copy; {currentYear} Rastko Andonov</p>
-    <SocialLinks />
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a
+          href="/"
+          class="site-title"
+          aria-current={currentPath === "/" ? "page" : undefined}
+        >
+          ra
+          <span class="brand-dot" aria-hidden="true">
+            .
+          </span>
+        </a>
+        <p class="footer-tagline">Personal portfolio, projects, and writing.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Pages</h2>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav-list">
+            {NAV_ITEMS.map(({ label, href }) => {
+              const isActive =
+                href === "/"
+                  ? currentPath === "/"
+                  : currentPath === href || currentPath.startsWith(`${href}/`);
+
+              return (
+                <li>
+                  <a
+                    href={href}
+                    class:list={["footer-nav-link", { active: isActive }]}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Elsewhere</h2>
+        <SocialLinks />
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <p class="copyright">&copy; {currentYear} Rastko Andonov</p>
+      <span class="footer-accent-line" aria-hidden="true" />
+    </div>
   </div>
 </footer>
 
 <style>
-  footer {
-    width: 100%;
-    border-top: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-    padding: 1rem 0.5rem;
-    background-color: var(--surface-color);
+  .site-footer {
+    background-color: var(--surface-2);
+    border-top: 2px solid var(--primary-border);
+    padding-block: var(--space-l) var(--space-m);
+    margin-top: var(--space-2xl);
   }
 
   .footer-inner {
     display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1.5fr) repeat(2, minmax(9rem, 1fr));
+    gap: var(--space-m) var(--space-l);
+    align-items: start;
+  }
+
+  /* Keep link columns side-by-side on mobile instead of one tall stack */
+  @media (max-width: 48rem) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-m);
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .site-title {
+    font-size: var(--fs-2);
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.088em;
+    width: fit-content;
+    transition: color 180ms ease;
+  }
+
+  .site-title:hover {
+    color: var(--primary-text);
+  }
+
+  .brand-dot {
+    color: var(--accent-text);
+    letter-spacing: 0;
+  }
+
+  .footer-tagline {
+    margin: 0;
+    max-width: 30ch;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+  }
+
+  .footer-heading {
+    font-size: var(--fs--2);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary-text);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .footer-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-nav-link {
+    display: inline-block;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding-block: 0.15rem;
+    transition: color 180ms ease;
+  }
+
+  .footer-nav-link:hover {
+    color: var(--primary-text);
+  }
+
+  .footer-nav-link.active {
+    color: var(--primary-text);
+    font-weight: 600;
+  }
+
+  .footer-base {
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    gap: 2rem;
+    gap: var(--space-s);
   }
 
   .copyright {
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--text-color) 70%, transparent);
+    margin: 0;
+    font-size: var(--fs--2);
+    color: var(--text-muted);
+  }
+
+  .footer-accent-line {
+    width: 3rem;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-title,
+    .footer-nav-link {
+      transition: none;
+    }
   }
 </style>
