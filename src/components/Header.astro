@@ -2,8 +2,7 @@
 import ThemeToggle from "./ThemeToggle.astro";
 import { NAV_ITEMS } from "../data/navigation";
 
-// Normalize trailing slashes so active link highlighting works reliably
-const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <div class="header-wrapper">
@@ -16,6 +15,9 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
           aria-current={currentPath === "/" ? "page" : undefined}
         >
           ra
+          <span class="brand-dot" aria-hidden="true">
+            .
+          </span>
         </a>
       </div>
 
@@ -51,9 +53,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
       </div>
 
       <div class="header-controls">
-        <div class="theme-slot">
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
 
         <button
           type="button"
@@ -71,9 +71,9 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
 
 <style>
   .header-wrapper {
-    min-height: var(--header-height, 4.5rem);
     position: relative;
     z-index: 10;
+    min-height: var(--header-height, 4.5rem);
   }
 
   .site-header {
@@ -104,7 +104,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     border: 1px solid var(--border-subtle);
     border-radius: var(--space-s);
     padding-block: var(--space-2xs);
-    padding-inline: var(--space-m);
+    padding-inline: var(--space-3xs);
     box-shadow: 0 4px 20px -2px rgb(0 0 0 / 0.12);
   }
 
@@ -115,11 +115,6 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
   .site-header:global(.is-scrolled) .nav-indicator,
   .site-header:global(.is-unscrolling) .nav-indicator {
     view-transition-name: none;
-  }
-
-  .site-header:global(.is-scrolled) .header-inner,
-  .site-header:global(.is-unscrolling) .header-inner {
-    width: 100%;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -149,13 +144,24 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
   .site-title {
     font-size: var(--fs-3);
     font-weight: 700;
+    line-height: 1;
+    translate: 0 -0.13em;
+    letter-spacing: -0.088em;
     color: var(--text-primary);
     text-decoration: none;
-    letter-spacing: -0.088em;
     border-radius: var(--space-3xs);
+    transition: color 180ms ease;
   }
 
-  /* Desktop: nav links + theme toggle grouped together on the right */
+  .site-title:hover {
+    color: var(--primary-text);
+  }
+
+  .brand-dot {
+    color: var(--accent-text);
+    letter-spacing: 0;
+  }
+
   .header-bottom {
     display: flex;
     align-items: center;
@@ -173,11 +179,6 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     gap: var(--space-2xs);
   }
 
-  .theme-slot {
-    display: flex;
-    align-items: center;
-  }
-
   .menu-toggle {
     display: none;
     align-items: center;
@@ -190,6 +191,21 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     border: 1px solid var(--border-default);
     border-radius: var(--space-3xs);
     cursor: pointer;
+    transition:
+      color 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .menu-toggle:hover {
+    color: var(--primary-text);
+    border-color: var(--primary-border);
+  }
+
+  .menu-toggle[aria-expanded="true"] {
+    color: var(--accent-text);
+    border-color: var(--accent-border);
+    background-color: var(--accent-subtle);
   }
 
   .menu-lines,
@@ -255,12 +271,19 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     border-radius: var(--space-3xs);
     text-decoration: none;
     color: var(--text-secondary);
-    transition: color 180ms ease;
+    transition:
+      color 180ms ease,
+      background-color 180ms ease;
   }
 
-  .nav-link:hover,
+  .nav-link:hover {
+    color: var(--primary-text);
+    background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  }
+
   .nav-link.active {
-    color: var(--text-primary);
+    color: var(--primary-text);
+    font-weight: 600;
   }
 
   .nav-indicator {
@@ -270,7 +293,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     bottom: 0;
     height: 2px;
     border-radius: 999px;
-    background-color: var(--primary);
+    background: linear-gradient(90deg, var(--primary), var(--accent));
     pointer-events: none;
     view-transition-name: nav-indicator;
   }
@@ -282,7 +305,9 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
 
     .header-bottom {
       position: fixed;
-      top: calc(var(--header-height, 4.5rem) - 1px);
+      top: calc(
+        var(--header-bottom-offset, var(--header-height, 4.5rem)) - 1px
+      );
       inset-inline: var(--container-gutter);
       z-index: 4;
       margin-left: 0;
@@ -293,21 +318,31 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
       border-bottom-right-radius: var(--space-s);
     }
 
+    .site-header:global(.is-scrolled) ~ .header-bottom,
+    .site-header:global(.is-unscrolling) ~ .header-bottom {
+      inset-inline: 0;
+      width: min(100% - var(--container-gutter) * 2, var(--container-max));
+      margin-inline: auto;
+    }
+
     .nav-drawer {
+      max-height: calc(
+        100dvh - var(--header-bottom-offset, var(--header-height, 4.5rem)) -
+          var(--space-s)
+      );
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-border) transparent;
+      scroll-padding-block: var(--space-xs);
       padding-block: var(--space-xs);
       padding-inline: var(--space-s);
       background-color: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      border-top: none;
       border-bottom-left-radius: var(--space-s);
       border-bottom-right-radius: var(--space-s);
       transform: translate3d(0, -100%, 0);
       transition: transform 240ms cubic-bezier(0.4, 0, 1, 1);
-    }
-
-    .site-header:global(.is-scrolled) ~ .header-bottom .nav-drawer,
-    .site-header:global(.is-unscrolling) ~ .header-bottom .nav-drawer {
-      background-color: var(--surface-1);
     }
 
     .header-bottom:global(.is-open) {
@@ -328,6 +363,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
       align-items: stretch;
       width: 100%;
       gap: var(--space-3xs);
+      padding-block: 2px;
     }
 
     .nav-link {
@@ -343,65 +379,55 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .site-header:global(.is-unscrolling),
+    .site-title,
     .nav-drawer,
+    .menu-toggle,
     .menu-lines,
     .menu-lines::before,
     .menu-lines::after,
     .nav-link {
+      animation: none;
       transition: none;
     }
   }
 </style>
 
 <script>
-  const wrapper = document.querySelector<HTMLElement>(".header-wrapper");
   const header = document.querySelector<HTMLElement>(".site-header");
   const toggleBtn = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const navPanel = document.querySelector<HTMLElement>("#main-nav");
   const scrollThreshold = 200;
+  const mobileQuery = window.matchMedia("(max-width: 48rem)");
 
   if (toggleBtn && navPanel) {
-    const mobileQuery = window.matchMedia("(max-width: 48rem)");
+    const isOpen = () => toggleBtn.getAttribute("aria-expanded") === "true";
 
     const syncInert = () => {
-      const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
-      navPanel.inert = mobileQuery.matches && !isOpen;
+      navPanel.inert = mobileQuery.matches && !isOpen();
     };
 
     const setMenuOpen = (open: boolean, returnFocus = false) => {
       toggleBtn.setAttribute("aria-expanded", String(open));
       navPanel.classList.toggle("is-open", open);
       syncInert();
-      if (!open && returnFocus) {
-        toggleBtn.focus();
-      }
+      if (!open && returnFocus) toggleBtn.focus();
     };
 
-    const resetMenuState = () => {
-      toggleBtn.setAttribute("aria-expanded", "false");
-      navPanel.classList.remove("is-open");
-      syncInert();
-    };
+    const resetMenuState = () => setMenuOpen(false);
 
     syncInert();
 
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
-      setMenuOpen(!isOpen);
-    });
+    toggleBtn.addEventListener("click", () => setMenuOpen(!isOpen()));
 
     navPanel.addEventListener("click", (e) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("a")) {
+      if ((e.target as HTMLElement | null)?.closest("a")) {
         setMenuOpen(false);
       }
     });
 
     document.addEventListener("keydown", (e) => {
-      if (
-        e.key === "Escape" &&
-        toggleBtn.getAttribute("aria-expanded") === "true"
-      ) {
+      if (e.key === "Escape" && isOpen()) {
         setMenuOpen(false, true);
       }
     });
@@ -409,7 +435,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     document.addEventListener("click", (e) => {
       const target = e.target as Node | null;
       if (
-        toggleBtn.getAttribute("aria-expanded") === "true" &&
+        isOpen() &&
         target &&
         header &&
         !header.contains(target) &&
@@ -420,9 +446,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     });
 
     mobileQuery.addEventListener("change", (e) => {
-      if (!e.matches) {
-        setMenuOpen(false);
-      }
+      if (!e.matches) setMenuOpen(false);
       syncInert();
     });
 
@@ -431,9 +455,30 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
     window.addEventListener("pagehide", resetMenuState);
   }
 
-  if (wrapper && header) {
+  if (header) {
     let headerHeight = header.offsetHeight;
     let unscrollTimer: number | undefined;
+    let offsetFrame: number | undefined;
+
+    const syncHeaderBottomOffset = () => {
+      if (!mobileQuery.matches) return;
+      const bottom = Math.max(
+        0,
+        Math.round(header.getBoundingClientRect().bottom),
+      );
+      document.documentElement.style.setProperty(
+        "--header-bottom-offset",
+        `${bottom}px`,
+      );
+    };
+
+    const scheduleOffsetSync = () => {
+      if (!mobileQuery.matches || offsetFrame !== undefined) return;
+      offsetFrame = window.requestAnimationFrame(() => {
+        offsetFrame = undefined;
+        syncHeaderBottomOffset();
+      });
+    };
 
     const resizeObserver = new ResizeObserver(([entry]) => {
       if (
@@ -446,6 +491,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
           `${headerHeight}px`,
         );
       }
+      scheduleOffsetSync();
     });
     resizeObserver.observe(header);
 
@@ -454,6 +500,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
       unscrollTimer = undefined;
       header.removeEventListener("transitionend", onUnscrollEnd);
       header.classList.remove("is-unscrolling");
+      scheduleOffsetSync();
     };
 
     const onUnscrollEnd = (e: TransitionEvent) => {
@@ -473,7 +520,11 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
         if (!header.classList.contains("is-scrolled")) {
           clearUnscrolling();
           header.classList.add("is-scrolled");
+          if (toggleBtn?.getAttribute("aria-expanded") === "true") {
+            toggleBtn.click();
+          }
         }
+        scheduleOffsetSync();
         return;
       }
 
@@ -482,6 +533,7 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
 
         if (prefersReducedMotion || scrollY <= headerHeight) {
           clearUnscrolling();
+          scheduleOffsetSync();
           return;
         }
 
@@ -494,9 +546,21 @@ const currentPath = Astro.url.pathname.replace(/\/\$/, "") || "/";
         header.addEventListener("transitionend", onUnscrollEnd);
         unscrollTimer = window.setTimeout(clearUnscrolling, 360);
       }
+
+      scheduleOffsetSync();
     };
 
+    header.addEventListener("animationstart", scheduleOffsetSync);
+    header.addEventListener("animationend", scheduleOffsetSync);
     window.addEventListener("scroll", updateHeader, { passive: true });
+    document.addEventListener("astro:page-load", () => {
+      headerHeight = header.offsetHeight;
+      document.documentElement.style.setProperty(
+        "--header-height",
+        `${headerHeight}px`,
+      );
+      updateHeader();
+    });
     updateHeader();
   }
 </script>
