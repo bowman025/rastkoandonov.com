@@ -6,16 +6,16 @@ const skills = [
     category: "Programming Languages",
     items: "Go, JavaScript, Python, SQL, TypeScript.",
   },
-  { category: "Markup & Style Sheet Languages", items: "CSS, HTML, Markdown." },
+  { category: "Markup & Style Sheets", items: "CSS, HTML, Markdown." },
   {
     category: "Frameworks & Libraries",
     items: "Express, React, React Router, Socket.io, Zod, Zustand.",
   },
   {
     category: "Tools",
-    items: "Docker, Git, Node, Prisma, PostgreSQL, RabbitMQ.",
+    items: "Docker, Git, Node, PostgreSQL, Prisma, RabbitMQ.",
   },
-  { category: "Testing Suites", items: "Jest, SuperTest, Vitest." },
+  { category: "Testing Suites", items: "Jest, SuperTest, Testify, Vitest." },
   {
     category: "Professional",
     items:
@@ -120,7 +120,8 @@ const certifications = [
     org: "Boot.dev",
     orgUrl: "https://www.boot.dev/paths/backend?tech=python-golang",
     profileUrl: "https://www.boot.dev/u/rastko",
-    datetime: "2026",
+    dateLabel: "January 2027",
+    datetime: "2027-01",
     description:
       "Novice to expert backend architecture program covering computer science fundamentals, data structures, algorithms, HTTP, web security, Python, Go, SQL, Docker containers, and message broker architectures (RabbitMQ).",
   },
@@ -128,7 +129,8 @@ const certifications = [
     title: "Full-Stack JavaScript Path",
     org: "The Odin Project",
     orgUrl: "https://www.theodinproject.com/paths/full-stack-javascript",
-    datetime: "2026",
+    dateLabel: "August 2026",
+    datetime: "2026-08",
     description:
       "Intensive open-source curriculum covering foundational to advanced HTML, CSS, JavaScript, React, Node.js, Express REST APIs, and database management via Prisma.",
   },
@@ -136,7 +138,8 @@ const certifications = [
     title: "Project Cycle Management",
     org: "Tara International Consulting",
     orgUrl: "https://taraic.eu/",
-    datetime: "2010",
+    dateLabel: "July 2010",
+    datetime: "2010-07",
     description:
       "In-depth training on how to plan, fund, run, and evaluate projects across their full lifecycle—from initial idea and needs assessment to implementation, monitoring, and closure.",
   },
@@ -144,37 +147,121 @@ const certifications = [
 ---
 
 <Layout title="Resume — Rastko Andonov">
-  <article class="resume" aria-labelledby="resume-name">
+  <article class="resume container" aria-labelledby="resume-name">
     <header class="resume-header">
-      <h1 id="resume-name">Rastko Andonov</h1>
-      <address class="resume-contact">
-        <span>Sombor, Serbia</span>
-        <a href="tel:+381631676770">+381631676770</a>
-        <a href="mailto:rastko.andonov@gmail.com">rastko.andonov@gmail.com</a>
-        <a
-          href="https://github.com/bowman025"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        <a
-          href="https://www.linkedin.com/in/rastko-andonov-585372367"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
-      </address>
+      <div class="resume-header-main">
+        <h1 id="resume-name">Rastko Andonov</h1>
+        <address class="resume-contact">
+          <span class="contact-item">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+            <span>Serbia</span>
+          </span>
 
-      <div class="resume-actions no-print">
+          <a href="tel:+381631676770" class="contact-item">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+381 63 167 6770</span>
+          </a>
+
+          <a href="mailto:rastko.andonov@gmail.com" class="contact-item">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>rastko.andonov@gmail.com</span>
+          </a>
+
+          <a
+            href="https://github.com/bowman025"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/rastko-andonov-585372367"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect width="4" height="12" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </address>
+      </div>
+
+      <div class="resume-actions">
         <a
           href="/resume/Rastko-Andonov-Resume.pdf"
           download="Rastko-Andonov-Resume.pdf"
-          class="print-btn"
+          class="download-btn"
         >
           <svg
-            xmlns="http://w3.org"
             width="16"
             height="16"
             viewBox="0 0 24 24"
@@ -189,12 +276,12 @@ const certifications = [
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span>Download</span>
+          <span>Download PDF</span>
         </a>
       </div>
     </header>
 
-    <section aria-labelledby="summary-heading">
+    <section class="resume-section" aria-labelledby="summary-heading">
       <h2 id="summary-heading">Professional Summary</h2>
       <p>
         Adaptable and analytical Full-Stack Web Developer with a background in
@@ -206,7 +293,7 @@ const certifications = [
       </p>
     </section>
 
-    <section aria-labelledby="skills-heading">
+    <section class="resume-section" aria-labelledby="skills-heading">
       <h2 id="skills-heading">Skills Matrix</h2>
       <dl class="skills-list">
         {skills.map(({ category, items }) => (
@@ -218,28 +305,28 @@ const certifications = [
       </dl>
     </section>
 
-    <section aria-labelledby="ai-heading">
+    <section class="resume-section" aria-labelledby="ai-heading">
       <h2 id="ai-heading">AI Integration and Workflows</h2>
-      <ul>
+      <ul class="resume-bullets">
         <li>
-          <b>Agentic Frameworks:</b> Utilizing Opencode and custom agent setups
-          locally to accelerate software development workflows, configuring
-          declarative structures (<code>AGENTS.md</code>, <code>SKILL.md</code>)
-          to guide autonomous execution.
+          <strong>Agentic Frameworks:</strong> Utilizing Opencode and custom
+          agent setups locally to accelerate software development workflows,
+          configuring declarative structures (<code>AGENTS.md</code>,{" "}
+          <code>SKILL.md</code>) to guide autonomous execution.
         </li>
         <li>
-          <b>Architecture &amp; Protocols:</b> Solid technical foundation in
-          Model Context Protocol (MCP) implementations and Retrieval-Augmented
-          Generation (RAG) paradigms, focusing on connecting data contexts
-          securely to LLM workflows.
+          <strong>Architecture &amp; Protocols:</strong> Solid technical
+          foundation in Model Context Protocol (MCP) implementations and
+          Retrieval-Augmented Generation (RAG) paradigms, focusing on connecting
+          data contexts securely to LLM workflows.
         </li>
       </ul>
     </section>
 
-    <section aria-labelledby="portfolio-heading">
+    <section class="resume-section" aria-labelledby="portfolio-heading">
       <h2 id="portfolio-heading">Portfolio Highlights</h2>
       <p class="resume-note">
-        * To view my complete portfolio, please visit my{" "}
+        To view my complete portfolio, please visit my{" "}
         <a
           href="https://github.com/bowman025"
           target="_blank"
@@ -250,166 +337,198 @@ const certifications = [
         .
       </p>
 
-      {projects.map((project) => (
-        <article class="resume-entry">
-          <header class="entry-header">
-            <h3>{project.title}</h3>
-            <p class="entry-meta">
-              <i>{project.subtitle}</i> |{" "}
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Live Demo
-              </a>{" "}
-              |{" "}
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </p>
-          </header>
-          <ul>
-            {project.highlights.map(({ lead, detail }) => (
-              <li>
-                <b>{lead}</b> {detail}
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
+      <div class="entries-stack">
+        {projects.map((project) => (
+          <article class="resume-entry">
+            <header class="entry-header">
+              <h3>{project.title}</h3>
+              <p class="entry-meta">
+                <em>{project.subtitle}</em>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </p>
+            </header>
+            <ul class="resume-bullets">
+              {project.highlights.map(({ lead, detail }) => (
+                <li>
+                  <strong>{lead}</strong> {detail}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </section>
 
-    <section aria-labelledby="certifications-heading">
+    <section class="resume-section" aria-labelledby="certifications-heading">
       <h2 id="certifications-heading">
         Certifications &amp; Continuing Education
       </h2>
 
-      {certifications.map((cert) => (
-        <article class="resume-entry">
-          <header class="entry-header">
-            <h3>{cert.title}</h3>
-            <p class="entry-meta">
-              <a href={cert.orgUrl} target="_blank" rel="noopener noreferrer">
-                {cert.org}
-              </a>
-              {cert.profileUrl && (
-                <>
-                  {" "}
-                  (
-                  <a
-                    href={cert.profileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Profile
-                  </a>
-                  )
-                </>
-              )}{" "}
-              | <time datetime={cert.datetime}>{cert.datetime}</time>
-            </p>
-          </header>
-          {cert.description && (
-            <ul>
-              <li>{cert.description}</li>
-            </ul>
-          )}
-        </article>
-      ))}
+      <div class="entries-stack">
+        {certifications.map((cert) => (
+          <article class="resume-entry">
+            <header class="entry-header">
+              <h3>{cert.title}</h3>
+              <p class="entry-meta">
+                <a href={cert.orgUrl} target="_blank" rel="noopener noreferrer">
+                  {cert.org}
+                </a>
+                {cert.profileUrl && (
+                  <>
+                    {" "}
+                    (
+                    <a
+                      href={cert.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Profile
+                    </a>
+                    )
+                  </>
+                )}
+                <span aria-hidden="true">·</span>
+                <time datetime={cert.datetime}>{cert.dateLabel}</time>
+              </p>
+            </header>
+            {cert.description && (
+              <p class="entry-summary">{cert.description}</p>
+            )}
+          </article>
+        ))}
+      </div>
     </section>
 
-    <section aria-labelledby="experience-heading">
+    <section class="resume-section" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Technical Experiences</h2>
 
-      <article class="resume-entry">
-        <header class="entry-header">
-          <h3>Linguistic Evaluator &amp; AI Specialist</h3>
-          <p class="entry-meta">
-            <i>Freelance Vendor (Remote)</i> |{" "}
-            <time datetime="2025-05">May 2025</time> – Present
-          </p>
-        </header>
-        <ul>
-          <li>
-            <b>Evaluate AI-generated content</b> (LLM responses, subtitles, and
-            overdubs) for technical accuracy, logic, and natural localized flow.
-          </li>
-          <li>
-            <b>Identify, document and mitigate contextual errors</b> and AI
-            "hallucinations" in machine-generated language to optimize model
-            performance.
-          </li>
-          <li>
-            <b>Execute comparative analyses</b> of linguistic datasets to ensure
-            rigorous data standards and high structural integrity.
-          </li>
-        </ul>
-      </article>
+      <div class="entries-stack">
+        <article class="resume-entry">
+          <header class="entry-header">
+            <h3>Linguistic Evaluator &amp; AI Specialist</h3>
+            <p class="entry-meta">
+              <em>Freelance Vendor (Remote)</em>
+              <span aria-hidden="true">·</span>
+              <span>
+                <time datetime="2025-05">May 2025</time> – Present
+              </span>
+            </p>
+          </header>
+          <ul class="resume-bullets">
+            <li>
+              <strong>Evaluate AI-generated content</strong> (LLM responses,
+              subtitles, and overdubs) for technical accuracy, logic, and
+              natural localized flow.
+            </li>
+            <li>
+              <strong>Identify, document and mitigate contextual errors</strong>{" "}
+              and AI "hallucinations" in machine-generated language to optimize
+              model performance.
+            </li>
+            <li>
+              <strong>Execute comparative analyses</strong> of linguistic
+              datasets to ensure rigorous data standards and high structural
+              integrity.
+            </li>
+          </ul>
+        </article>
 
-      <article class="resume-entry">
-        <header class="entry-header">
-          <h3>Localization &amp; Data Operations Specialist</h3>
-          <p class="entry-meta">
-            <i>Large Enterprise Client (Remote)</i> |{" "}
-            <time datetime="2013-10">Oct 2013</time> –{" "}
-            <time datetime="2025-05">May 2025</time>
-          </p>
-        </header>
-        <ul>
-          <li>
-            <b>Performed localized content adaptation</b> for a major corporate
-            client, ensuring consistent brand voice and adherence to enterprise
-            style guides.
-          </li>
-          <li>
-            <b>Researched and verified</b> varied terminology daily to
-            seamlessly bridge linguistic and technical gaps in system workflows.
-          </li>
-          <li>
-            <b>Surpassed high-volume output targets (KPIs)</b> consistently
-            while maintaining a high accuracy rating in data-sensitive,
-            fast-paced environments.
-          </li>
-        </ul>
-      </article>
+        <article class="resume-entry">
+          <header class="entry-header">
+            <h3>Localization &amp; Data Operations Specialist</h3>
+            <p class="entry-meta">
+              <em>Large Enterprise Client (Remote)</em>
+              <span aria-hidden="true">·</span>
+              <span>
+                <time datetime="2013-10">Oct 2013</time> –{" "}
+                <time datetime="2025-05">May 2025</time>
+              </span>
+            </p>
+          </header>
+          <ul class="resume-bullets">
+            <li>
+              <strong>Performed localized content adaptation</strong> for a
+              major corporate client, ensuring consistent brand voice and
+              adherence to enterprise style guides.
+            </li>
+            <li>
+              <strong>Researched and verified</strong> varied terminology daily
+              to seamlessly bridge linguistic and technical gaps in system
+              workflows.
+            </li>
+            <li>
+              <strong>Surpassed high-volume output targets (KPIs)</strong>{" "}
+              consistently while maintaining a high accuracy rating in
+              data-sensitive, fast-paced environments.
+            </li>
+          </ul>
+        </article>
+      </div>
     </section>
 
-    <section aria-labelledby="other-history-heading">
+    <section class="resume-section" aria-labelledby="other-history-heading">
       <h2 id="other-history-heading">Other Professional History</h2>
-      <ul>
+      <ul class="compact-list">
         <li>
-          <b>Blogger &amp; News Writer</b> | <i>eSports Universe (Serbia)</i>{" "}
-          <time datetime="2012">2012</time> – <time datetime="2013">2013</time>
+          <strong>Blogger &amp; News Writer</strong>{" "}
+          <span aria-hidden="true">·</span> <em>eSports Universe (Serbia)</em>{" "}
+          <span class="compact-date">
+            (<time datetime="2012">2012</time> –{" "}
+            <time datetime="2013">2013</time>)
+          </span>
         </li>
         <li>
-          <b>English Language Teacher</b> | <i>Jovan Grčić Milenko (Serbia)</i>{" "}
-          <time datetime="2010">2010</time> – <time datetime="2012">2012</time>
+          <strong>English Language Teacher</strong>{" "}
+          <span aria-hidden="true">·</span>{" "}
+          <em>Jovan Grčić Milenko (Serbia)</em>{" "}
+          <span class="compact-date">
+            (<time datetime="2010">2010</time> –{" "}
+            <time datetime="2012">2012</time>)
+          </span>
         </li>
         <li>
-          <b>Translator &amp; Assistant to the Director</b> |{" "}
-          <i>Tara International Consulting (Serbia)</i>{" "}
-          <time datetime="2009">2009</time> – <time datetime="2010">2010</time>
+          <strong>Translator &amp; Assistant to the Director</strong>{" "}
+          <span aria-hidden="true">·</span>{" "}
+          <em>Tara International Consulting (Serbia)</em>{" "}
+          <span class="compact-date">
+            (<time datetime="2009">2009</time> –{" "}
+            <time datetime="2010">2010</time>)
+          </span>
         </li>
       </ul>
     </section>
 
-    <section aria-labelledby="education-heading">
+    <section class="resume-section" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
-      <ul>
+      <ul class="compact-list">
         <li>
-          <b>
+          <strong>
             Bachelor of Arts (BA) with Honors in English Language and Literature
-          </b>{" "}
-          | <i>Faculty of Philosophy, University of Novi Sad, Serbia</i>
+          </strong>{" "}
+          <span aria-hidden="true">·</span>{" "}
+          <em>Faculty of Philosophy, University of Novi Sad, Serbia</em>
         </li>
         <li>
-          <b>Secondary School Diploma in Audio and Video Engineering</b> |{" "}
-          <i>Secondary School of Electrical Engineering, Novi Sad, Serbia</i>
+          <strong>
+            Secondary School Diploma in Audio and Video Engineering
+          </strong>{" "}
+          <span aria-hidden="true">·</span>{" "}
+          <em>Secondary School of Electrical Engineering, Novi Sad, Serbia</em>
         </li>
       </ul>
     </section>
@@ -418,173 +537,273 @@ const certifications = [
 
 <style>
   .resume {
-    max-width: 52rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem;
-    color: var(--text-color, #1a1a1a);
-    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-width: 56rem;
+    padding-block: var(--space-l);
+  }
+
+  .resume :is(p, li) {
+    max-width: none;
   }
 
   .resume-header {
-    text-align: center;
-    margin-bottom: 2rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 30%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    border: 1px solid var(--primary-border);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
+  }
+
+  .resume-header-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    flex: 1 1 20rem;
+    min-width: 0;
   }
 
   .resume-header h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    margin: 0;
   }
 
   .resume-contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: var(--space-2xs) var(--space-m);
     font-style: normal;
-    font-size: 0.95rem;
-    color: var(--text-muted, #555);
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
   }
 
-  .resume-contact > *:not(:last-child)::after {
-    content: "|";
-    margin-left: 0.75rem;
-    opacity: 0.5;
-  }
-
-  .resume a {
-    color: var(--accent-color, #0056b3);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .resume-actions {
-    margin-top: 1.1rem;
-  }
-
-  .resume a.print-btn {
+  .contact-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.5rem 1.1rem;
-    font: inherit;
-    font-size: 0.9rem;
+    gap: var(--space-3xs);
+    color: var(--text-secondary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 180ms ease;
+  }
+
+  .contact-item svg {
+    flex-shrink: 0;
+    color: var(--accent-text);
+    transition: color 180ms ease;
+  }
+
+  a.contact-item:hover,
+  a.contact-item:hover svg {
+    color: var(--primary-text);
+  }
+
+  @media (max-width: 42rem) {
+    .resume-contact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--space-3xs);
+    background: var(--primary);
+    color: var(--surface-1);
+    font-size: var(--fs--1);
     font-weight: 600;
     text-decoration: none;
-    color: var(--text-color, #1a1a1a);
-    background-color: var(--surface-color, rgba(127, 127, 127, 0.12));
-    border: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 35%, transparent);
-    border-radius: 6px;
     transition:
-      border-color 0.15s ease,
-      transform 0.1s ease;
+      background-color 180ms ease,
+      border-color 180ms ease;
   }
 
-  .resume a.print-btn:hover {
-    border-color: var(--accent-color, currentColor);
+  .download-btn:hover {
+    background: color-mix(in srgb, var(--primary) 82%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--primary-border));
   }
 
-  .resume a.print-btn:active {
-    transform: translateY(1px);
+  .resume-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
   }
 
-  .resume section {
-    margin-bottom: 2rem;
+  .resume-section h2 {
+    margin: 0;
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    font-size: var(--fs-1);
+    color: var(--primary-text);
   }
 
-  .resume h2 {
-    margin: 0 0 0.85rem;
-    padding-bottom: 0.3rem;
-    font-size: 1.15rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    border-bottom: 1.5px solid var(--accent-color, currentColor);
-  }
-
-  .resume p {
-    margin: 0 0 0.75rem;
+  .resume-section > p {
+    margin: 0;
+    color: var(--text-secondary);
   }
 
   .resume-note {
-    font-size: 0.92rem;
-    color: var(--text-muted, #555);
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
   }
 
-  /* Skills Matrix (<dl>) */
+  .resume-note a,
+  .entry-meta a {
+    color: var(--primary-text);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 180ms ease;
+  }
+
+  .resume-note a:hover,
+  .entry-meta a:hover {
+    color: var(--accent-text);
+  }
+
+  .entry-meta [aria-hidden="true"] {
+    color: var(--accent-text);
+  }
+
   .skills-list {
-    display: grid;
-    gap: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
     margin: 0;
   }
 
   .skills-row {
     display: grid;
-    grid-template-columns: 16rem 1fr;
-    gap: 0.5rem 1rem;
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    gap: var(--space-3xs) var(--space-m);
+    padding-block: var(--space-3xs);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .skills-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
   .skills-row dt {
+    font-size: var(--fs--1);
     font-weight: 700;
+    color: var(--text-primary);
   }
 
   .skills-row dd {
     margin: 0;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 38rem) {
     .skills-row {
       grid-template-columns: 1fr;
-      gap: 0.1rem;
     }
   }
 
-  /* Entries (Portfolio, Certifications, Experience) */
-  .resume-entry {
-    margin-bottom: 1.35rem;
+  .entries-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
   }
 
-  .resume-entry:last-child {
-    margin-bottom: 0;
+  .resume-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .resume-entry:first-child {
+    padding-top: 0;
+    border-top: none;
   }
 
   .entry-header {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.25rem 1rem;
-    margin-bottom: 0.4rem;
+    flex-direction: column;
+    gap: var(--space-3xs);
   }
 
   .entry-header h3 {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: var(--fs-0);
+    color: var(--text-primary);
   }
 
   .entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-2xs);
     margin: 0;
-    font-size: 0.92rem;
-    color: var(--text-muted, #555);
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
   }
 
-  .resume ul {
+  .entry-summary {
+    margin: 0;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+  }
+
+  .resume-bullets,
+  .compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
     margin: 0;
     padding-left: 1.25rem;
+    color: var(--text-secondary);
   }
 
-  .resume li {
-    margin-bottom: 0.35rem;
+  .resume-bullets li,
+  .compact-list li {
+    font-size: var(--fs--1);
   }
 
-  .resume code {
+  .resume-bullets strong,
+  .compact-list strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .resume-bullets code {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-3xs);
+    background: var(--surface-2);
     font-size: 0.9em;
-    padding: 0.1em 0.3em;
-    border-radius: 3px;
-    background-color: var(--surface-color, rgba(127, 127, 127, 0.12));
+    color: var(--text-primary);
+  }
+
+  .compact-date {
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-item,
+    .contact-item svg,
+    .download-btn,
+    .resume-note a,
+    .entry-meta a {
+      transition: none;
+    }
   }
 </style>
