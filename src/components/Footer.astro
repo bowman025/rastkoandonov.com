@@ -4,10 +4,15 @@ import { NAV_ITEMS } from "../data/navigation";
 
 const currentYear = new Date().getFullYear();
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const isNavActive = (href: string) =>
+  href === "/"
+    ? currentPath === "/"
+    : currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <footer class="site-footer">
-  <div class="footer-inner container">
+  <div class="container footer-stack">
     <div class="footer-grid">
       <div class="footer-brand">
         <a
@@ -23,31 +28,25 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         <p class="footer-tagline">Personal portfolio, projects, and writing.</p>
       </div>
 
-      <div class="footer-col">
+      <nav class="footer-col" aria-label="Footer navigation">
         <h2 class="footer-heading">Pages</h2>
-        <nav aria-label="Footer navigation">
-          <ul class="footer-nav-list">
-            {NAV_ITEMS.map(({ label, href }) => {
-              const isActive =
-                href === "/"
-                  ? currentPath === "/"
-                  : currentPath === href || currentPath.startsWith(`${href}/`);
-
-              return (
-                <li>
-                  <a
-                    href={href}
-                    class:list={["footer-nav-link", { active: isActive }]}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    {label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
+        <ul class="footer-nav-list">
+          {NAV_ITEMS.map(({ label, href }) => {
+            const active = isNavActive(href);
+            return (
+              <li>
+                <a
+                  href={href}
+                  class:list={["footer-nav-link", { active }]}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
 
       <div class="footer-col">
         <h2 class="footer-heading">Elsewhere</h2>
@@ -78,8 +77,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
   .footer-grid {
     display: grid;
-    grid-template-columns: minmax(14rem, 1.5fr) repeat(2, minmax(9rem, 1fr));
-    gap: var(--space-m) var(--space-l);
+    grid-template-columns: minmax(10rem, 1fr) repeat(2, minmax(8rem, 1.1fr));
+    gap: var(--space-s-m) var(--space-m-l);
     align-items: start;
   }
 
@@ -87,7 +86,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   @media (max-width: 48rem) {
     .footer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-m);
+      gap: var(--space-s-m);
     }
 
     .footer-brand {
@@ -98,15 +97,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
   }
 
   .site-title {
     font-size: var(--fs-2);
     font-weight: 700;
+    line-height: 1;
+    translate: 0 -0.33em;
+    letter-spacing: -0.088em;
     color: var(--text-primary);
     text-decoration: none;
-    letter-spacing: -0.088em;
     width: fit-content;
     transition: color 180ms ease;
   }
@@ -133,7 +133,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--primary-text);
-    margin-bottom: var(--space-2xs);
+    margin: 0 0 var(--space-2xs);
   }
 
   .footer-nav-list {
@@ -164,6 +164,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   }
 
   .footer-base {
+    margin-top: var(--space-xs);
     padding-top: var(--space-s);
     border-top: 1px solid var(--border-subtle);
     display: flex;
