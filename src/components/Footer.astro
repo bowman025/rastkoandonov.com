@@ -77,18 +77,23 @@ const isNavActive = (href: string) =>
     gap: var(--space-m);
   }
 
+  /* Desktop: 1 row, 3 columns (Brand | Pages | Social) */
   .footer-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: var(--space-l);
+  }
+
+  .footer-cols {
+    display: contents;
   }
 
   .footer-brand {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
     gap: var(--space-2xs);
   }
 
@@ -119,31 +124,12 @@ const isNavActive = (href: string) =>
     color: var(--text-secondary);
   }
 
-  .footer-cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-m) var(--space-3xl);
-    width: min(100%, 38rem);
-  }
-
   .footer-col {
     justify-self: end;
     width: fit-content;
     max-width: 100%;
     text-align: left;
     min-width: 0;
-  }
-
-  @media (max-width: 30rem) {
-    .footer-cols {
-      gap: var(--space-m) var(--space-s);
-      width: 100%;
-    }
-
-    .footer-col {
-      justify-self: start;
-      width: auto;
-    }
   }
 
   .footer-heading {
@@ -181,6 +167,39 @@ const isNavActive = (href: string) =>
   .footer-nav-link.active {
     color: var(--primary-text);
     font-weight: 600;
+  }
+
+  /* Mobile: Brand centered on top, Pages & Social in 2 columns below */
+  @media (max-width: 42rem) {
+    .footer-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-brand {
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-m) var(--space-3xl);
+      width: min(100%, 38rem);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .footer-cols {
+      gap: var(--space-m) var(--space-s);
+      width: 100%;
+    }
+
+    .footer-col {
+      justify-self: start;
+      width: auto;
+    }
   }
 
   .footer-base {
