@@ -4,82 +4,183 @@ import SocialLinks from "../components/SocialLinks.astro";
 ---
 
 <Layout title="Contact — Rastko Andonov">
-  <h1>Contact</h1>
-  <p>
-    Have a project in mind or just want to say hello? Send a message or connect
-    on social.
-  </p>
+  <section class="contact-page container">
+    <div class="contact-header">
+      <h1>Contact</h1>
+      <p>
+        Have a project in mind or just want to say hello? Send a message below.
+      </p>
+    </div>
 
-  <form
-    class="contact-form"
-    name="contact"
-    method="POST"
-    action="/thanks"
-    data-netlify="true"
-    netlify-honeypot="bot-field"
-  >
-    <input type="hidden" name="form-name" value="contact" />
-    <p hidden>
-      <label>
-        Don’t fill this out: <input name="bot-field" />
-      </label>
-    </p>
-    <label>
-      <span>Name</span>
-      <input type="text" name="name" required />
-    </label>
-    <label>
-      <span>Email</span>
-      <input type="email" name="email" required />
-    </label>
-    <label>
-      <span>Message</span>
-      <textarea name="message" rows="5" required></textarea>
-    </label>
-    <button type="submit">Send Message</button>
-  </form>
+    <form
+      class="contact-form"
+      name="contact"
+      method="POST"
+      action="/thanks"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="contact" />
 
-  <div class="social-row">
-    <span>Or find me on:</span>
-    <SocialLinks />
-  </div>
+      <div class="sr-only" aria-hidden="true">
+        <label for="bot-field">Don’t fill this out:</label>
+        <input
+          id="bot-field"
+          name="bot-field"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" autocomplete="name" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Send Message
+      </button>
+    </form>
+
+    <div class="social-row">
+      <p class="social-label">Or connect directly:</p>
+      <SocialLinks />
+    </div>
+  </section>
 </Layout>
+
 <style>
+  .contact-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-width: 42rem;
+    padding-block: var(--space-l);
+  }
+
+  .contact-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .contact-header p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
   .contact-form {
-    display: grid;
-    gap: 1rem;
-    margin: 1.5rem 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    border: 1px solid var(--primary-border);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
-  label {
-    display: grid;
-    gap: 0.35rem;
-    font-size: 0.9rem;
-    font-weight: 500;
+
+  .contact-form:focus-within {
+    border-color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
   }
-  input,
-  textarea {
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .field label {
+    font-size: var(--fs--1);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-3xs);
+    background: var(--surface-2);
+    color: var(--text-primary);
     font: inherit;
-    color: var(--text-color);
-    background-color: var(--surface-color);
-    border: 1px solid color-mix(in srgb, var(--text-color) 20%, transparent);
-    border-radius: 0.5rem;
-    padding: 0.6rem 0.75rem;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
-  button {
-    justify-self: start;
-    padding: 0.6rem 1.25rem;
-    border: 0;
-    border-radius: 0.5rem;
-    background-color: var(--accent-color);
-    color: var(--bg-color);
+
+  .field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--space-3xs);
+    background: var(--primary);
+    color: var(--surface-1);
     font: inherit;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
+    transition: opacity 180ms ease;
   }
+
+  .submit-btn:hover {
+    opacity: 0.92;
+  }
+
   .social-row {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: color-mix(in srgb, var(--text-color) 75%, transparent);
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .social-label {
+    margin: 0;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form,
+    .field input,
+    .field textarea,
+    .submit-btn {
+      transition: none;
+    }
   }
 </style>
