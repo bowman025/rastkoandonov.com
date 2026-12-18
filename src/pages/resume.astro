@@ -255,30 +255,28 @@ const certifications = [
         </address>
       </div>
 
-      <div class="resume-actions">
-        <a
-          href="/resume/Rastko-Andonov-Resume.pdf"
-          download="Rastko-Andonov-Resume.pdf"
-          class="download-btn"
+      <a
+        href="/resume/Rastko-Andonov-Resume.pdf"
+        download="Rastko-Andonov-Resume.pdf"
+        class="download-btn"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Download PDF</span>
-        </a>
-      </div>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Download PDF</span>
+      </a>
     </header>
 
     <section class="resume-section" aria-labelledby="summary-heading">
@@ -555,7 +553,6 @@ const certifications = [
     align-items: flex-start;
     gap: var(--space-m);
     padding: var(--space-l);
-    border: 1px solid var(--primary-border);
     border: 1px solid
       color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
     border-radius: var(--space-2xs);
