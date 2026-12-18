@@ -3,85 +3,111 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Message Sent — Rastko Andonov">
-  <section class="thanks-card">
-    <div class="icon-badge" aria-hidden="true">
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
-    </div>
+  <section class="thanks-page container">
+    <div class="thanks-card">
+      <div class="icon-badge" aria-hidden="true">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
 
-    <h1>Message received!</h1>
-    <p>
-      Thanks for reaching out. Your message has been forwarded to my inbox, and
-      I’ll get back to you as soon as I can.
-    </p>
+      <h2>Message received!</h2>
+      <p>
+        Thanks for reaching out. Your message has been forwarded to my inbox,
+        and I’ll get back to you as soon as I can.
+      </p>
 
-    <div class="actions">
-      <a href="/" class="btn-primary">
-        Back to Home
-      </a>
+      <div class="actions">
+        <a href="/" class="btn-primary">
+          Back to Home
+        </a>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
+  .thanks-page {
+    display: flex;
+    justify-content: center;
+    max-width: 42rem;
+    padding-block: var(--space-l);
+  }
+
   .thanks-card {
-    background-color: var(--surface-color);
-    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-    border-radius: 0.75rem;
-    padding: 2rem 1.5rem;
-    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-m);
+    width: 100%;
+    padding: var(--space-l);
+    border: 1px solid var(--primary-border);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
   }
 
   .icon-badge {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: color-mix(in srgb, var(--accent-color) 15%, transparent);
-    color: var(--accent-color);
-    margin-bottom: 1rem;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 999px;
+    border: 1px solid var(--primary-border);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 35%, var(--border-subtle));
+    background: color-mix(in srgb, var(--primary) 12%, var(--surface-2));
+    color: var(--primary-text);
   }
 
-  h1 {
-    margin: 0 0 0.5rem;
-    font-size: 1.75rem;
-    letter-spacing: -0.02em;
+  .thanks-card h1 {
+    margin: 0;
   }
 
-  p {
-    margin: 0 0 1.5rem;
-    line-height: 1.6;
-    color: color-mix(in srgb, var(--text-color) 80%, transparent);
+  .thanks-card p {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--text-secondary);
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--space-s);
+    padding-top: var(--space-2xs);
   }
 
   .btn-primary {
-    padding: 0.55rem 1rem;
-    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--space-3xs);
+    background: var(--primary);
+    color: var(--surface-1);
+    font-weight: 600;
     text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
+    transition: opacity 180ms ease;
   }
 
-  .btn-primary {
-    background-color: var(--accent-color);
-    color: #ffffff;
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary {
+      transition: none;
+    }
   }
 </style>
