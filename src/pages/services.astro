@@ -3,58 +3,225 @@ import Layout from "../layouts/Layout.astro";
 
 const services = [
   {
-    title: "Web Development",
-    detail:
-      "Fast, accessible websites and web applications built with modern standards.",
+    title: "Full-Stack Web Applications",
+    summary:
+      "End-to-end product engineering from database schema to responsive client interface, built with strict type safety and clean architecture.",
+    deliverables: [
+      "TypeScript monorepos with React, Express, and shared Zod validation",
+      "PostgreSQL data modeling, Prisma ORM, and secure auth flows",
+      "Real-time features (WebSockets / Socket.io) and cloud asset pipelines",
+    ],
   },
   {
-    title: "Backend & API Engineering",
-    detail:
-      "Reliable Go services, database schema design, and event-driven workers.",
+    title: "Frontend & Accessible Websites",
+    summary:
+      "Fast, semantic websites and web interfaces crafted with modern standards, maintainable CSS, and zero unnecessary bloat.",
+    deliverables: [
+      "Semantic HTML5, accessible navigation, and keyboard-first UI patterns",
+      "Responsive design systems powered by fluid CSS variables and clean layouts",
+      "Static and hybrid sites built with Astro or interactive React frontends",
+    ],
+  },
+  {
+    title: "Backend Engineering & APIs",
+    summary:
+      "Resilient server-side services, integrations, and asynchronous workers designed for clarity, testability, and predictable performance.",
+    deliverables: [
+      "RESTful APIs in Go or Node.js/TypeScript with integration test suites",
+      "Message-broker pipelines (RabbitMQ) and background job processing",
+      "Dockerized deployments, rate limiting, and hardened HTTP security",
+    ],
+  },
+  {
+    title: "CLI Tools & Terminal UIs (TUIs)",
+    summary:
+      "Purpose-built command-line utilities and interactive terminal applications that automate repetitive developer and data workflows.",
+    deliverables: [
+      "Fast, single-binary CLI tools and interactive TUIs written in Go or Python",
+      "Automated data processing, file transformation, and seeding scripts",
+      "AI-assisted developer tooling and local workflow integrations",
+    ],
   },
 ];
 ---
 
 <Layout title="Services — Rastko Andonov">
-  <h1>Services</h1>
-  <p>Ways we can work together.</p>
+  <section class="services-page container" aria-labelledby="services-heading">
+    <header class="services-header">
+      <h1 id="services-heading">Services</h1>
+      <p>
+        Practical engineering across the stack—from accessible web interfaces
+        and full-stack applications to Go backends and terminal tools.
+      </p>
+    </header>
 
-  <div class="services-list">
-    {services.map((s) => (
-      <section class="service-item">
-        <h2>{s.title}</h2>
-        <p>{s.detail}</p>
-      </section>
-    ))}
-  </div>
-  <p>
-    <a href="/contact">Reach out to discuss a project &rarr;</a>
-  </p>
+    <div class="services-grid">
+      {services.map((service) => (
+        <article class="service-card">
+          <h2>{service.title}</h2>
+          <p class="service-summary">{service.summary}</p>
+          <ul class="service-list">
+            {service.deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="services-cta">
+      <p>Have a project, integration, or custom tool in mind?</p>
+      <a href="/contact" class="cta-btn">
+        <span>Get in Touch</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .services-list {
-    display: grid;
-    gap: 1.25rem;
-    margin: 1.5rem 0 2rem;
+  .services-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-width: 56rem;
+    padding-block: var(--space-l);
   }
-  .service-item {
-    padding: 1.25rem;
-    border-radius: 0.75rem;
-    background-color: var(--surface-color);
-    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+
+  .services-page :is(p, li) {
+    max-width: none;
   }
-  .service-item h2 {
-    margin: 0 0 0.4rem;
-    font-size: 1.15rem;
+
+  .services-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
   }
-  .service-item p {
+
+  .services-header h1 {
     margin: 0;
-    color: color-mix(in srgb, var(--text-color) 80%, transparent);
   }
-  a {
-    color: var(--accent-color);
+
+  .services-header p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+
+  @media (max-width: 44rem) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+    transition: border-color 180ms ease;
+  }
+
+  .service-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
+  }
+
+  .service-card h2 {
+    margin: 0;
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    font-size: var(--fs-1);
+    color: var(--primary-text);
+  }
+
+  .service-summary {
+    margin: 0;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+  }
+
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+  }
+
+  .service-list li::marker {
+    color: var(--accent-text);
+  }
+
+  .services-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
+  }
+
+  .services-cta p {
+    margin: 0;
+    font-size: var(--fs-0);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--space-3xs);
+    background: var(--primary);
+    color: var(--text-inverse);
+    font-size: var(--fs--1);
+    font-weight: 600;
     text-decoration: none;
-    font-weight: 500;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .cta-btn:hover {
+    background: color-mix(in srgb, var(--primary) 82%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--primary-border));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .cta-btn {
+      transition: none;
+    }
   }
 </style>
