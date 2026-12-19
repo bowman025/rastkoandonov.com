@@ -19,9 +19,7 @@ featured: true
 order: 1
 ---
 
-# Odinum (Project: Odin-Book)
-
-Odinum is a full-stack, real-time social networking platform built with a **TypeScript Monorepo architecture**. It’s a portfolio project built as the final project in [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-odin-book) Node.js course.
+Odinum (Project: Odin-Book) is a full-stack, real-time social networking platform built with a **TypeScript Monorepo architecture**. It’s a portfolio project built as the final project in [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-odin-book) Node.js course.
 
 ## Motivation
 

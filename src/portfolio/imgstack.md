@@ -4,13 +4,11 @@ summary: "A small Google Drive-inspired image storage app."
 stack: ["JavaScript", "Node.js", "Express", "Prisma", "PostgreSQL", "EJS"]
 repoUrl: "https://github.com/bowman025/project-file-uploader"
 demoUrl: "https://project-file-uploader-vwqu.onrender.com/"
-featured: true
+featured: false
 order: 4
 ---
 
-# imgStack (Project: File Uploader)
-
-A Google Drive-inspired file storage app built with Node.js and Express. Users can upload images, organise them into folders, and share folders via time-limited links.
+imgStack (Project: File Uploader) is a Google Drive-inspired file storage app built with Node.js and Express. Users can upload images, organise them into folders, and share folders via time-limited links.
 
 ## Features
 

@@ -3,13 +3,13 @@ title: "MTG Deck Analyzer"
 summary: "A simple MTG deck analyzer for the command line."
 stack: ["Python", "Scryfall API"]
 repoUrl: "https://github.com/bowman025/mtg-deck-analyzer"
-featured: true
+featured: false
 order: 5
 ---
 
 # MTG Deck Analyzer
 
-A command-line tool that analyzes Magic: The Gathering decklists using the [Scryfall API](https://scryfall.com/docs/api).
+MTG Deck Analyzer is a command-line tool that analyzes Magic: The Gathering decklists using the [Scryfall API](https://scryfall.com/docs/api).
 
 ## Features
 
