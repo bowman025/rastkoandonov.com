@@ -87,6 +87,15 @@ const shot = Object.entries(screenshots).find(([path]) =>
     padding-block: var(--space-l);
   }
 
+  .project-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+  }
+
   .back-link {
     display: inline-flex;
     align-items: center;
@@ -100,21 +109,6 @@ const shot = Object.entries(screenshots).find(([path]) =>
 
   .back-link:hover {
     color: var(--color-state-hover);
-  }
-
-  .project-header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-    padding-bottom: var(--space-m);
-    border-bottom: 1px solid
-      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
-  }
-
-  .project-header h1 {
-    display: block;
-    width: 100%;
-    line-height: 1.12;
   }
 
   .project-summary {
