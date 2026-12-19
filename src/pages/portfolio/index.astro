@@ -1,196 +1,378 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../../portfolio/screenshots/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
 
 const projects = (await getCollection("portfolio")).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+function getScreenshot(id: string) {
+  const base = id.replace(/\.[^.]+$/, "");
+  return Object.entries(screenshots).find(([path]) =>
+    path.includes(`/${base}-screenshot.`),
+  )?.[1].default;
+}
 ---
 
 <Layout title="Portfolio — Rastko Andonov">
-  <section class="portfolio-page" aria-labelledby="portfolio-heading">
+  <section class="portfolio-page container" aria-labelledby="portfolio-heading">
     <header class="portfolio-header">
-      <h1 id="portfolio-heading">Portfolio</h1>
+      <h1
+        id="portfolio-heading"
+        class="page-title page-title--wipe page-title--rule"
+      >
+        Portfolio
+      </h1>
       <p>
         Selected full-stack web applications, developer tools, and backend
-        systems. Click any project to read the full technical breakdown.
+        systems. Open any project for architecture notes and implementation
+        details.
       </p>
     </header>
 
     <div class="projects-grid">
-      {projects.map((project) => (
-        <article class="project-card">
-          <div class="card-body">
-            <h2>
-              <a href={`/portfolio/${project.id}`} class="card-title-link">
-                {project.data.title}
+      {projects.map((project) => {
+        const shot = getScreenshot(project.id);
+        const isFeatured = project.data.featured === true;
+
+        return (
+          <article
+            class:list={[
+              "project-card",
+              { "project-card--featured": isFeatured },
+            ]}
+          >
+            {shot && (
+              <a
+                href={`/portfolio/${project.id}`}
+                class="card-media"
+                aria-label={`View ${project.data.title} case study`}
+              >
+                <Image
+                  src={shot}
+                  alt={`${project.data.title} interface screenshot`}
+                  widths={[640, 1080]}
+                  sizes={
+                    isFeatured
+                      ? "(min-width: 44rem) 66vw, 100vw"
+                      : "(min-width: 44rem) 33vw, 100vw"
+                  }
+                  loading={isFeatured ? "eager" : "lazy"}
+                />
               </a>
-            </h2>
-            <p class="card-summary">{project.data.summary}</p>
+            )}
 
-            <ul class="tech-tags" aria-label="Technologies used">
-              {project.data.stack.map((tech) => (
-                <li>{tech}</li>
-              ))}
-            </ul>
-          </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <h2>
+                  <a href={`/portfolio/${project.id}`} class="card-title-link">
+                    {project.data.title}
+                  </a>
+                </h2>
+                {isFeatured && <span class="featured-badge">Featured</span>}
+              </div>
 
-          <footer class="card-footer">
-            <a href={`/portfolio/${project.id}`} class="read-more">
-              Read Case Study &rarr;
-            </a>
+              <p class="card-summary">{project.data.summary}</p>
 
-            <div class="external-links">
-              {project.data.demoUrl && (
+              <ul
+                class="tech-tags"
+                aria-label={`Technologies used in ${project.data.title}`}
+              >
+                {project.data.stack.map((tech: string) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </div>
+
+            <footer class="card-footer">
+              <a href={`/portfolio/${project.id}`} class="read-more">
+                Case study &rarr;
+              </a>
+
+              <div class="external-links">
+                {project.data.demoUrl && (
+                  <a
+                    href={project.data.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Live demo for ${project.data.title}`}
+                  >
+                    Live Demo
+                  </a>
+                )}
                 <a
-                  href={project.data.demoUrl}
+                  href={project.data.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`GitHub repository for ${project.data.title}`}
                 >
-                  Live Demo
+                  GitHub
                 </a>
-              )}
-              <a
-                href={project.data.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
-          </footer>
-        </article>
-      ))}
+              </div>
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="portfolio-cta">
+      <p>Interested in working together or discussing a build?</p>
+      <a href="/contact" class="cta-btn">
+        <span>Get in Touch</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
     </div>
   </section>
 </Layout>
 
 <style>
   .portfolio-page {
-    max-width: 64rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem;
-    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-width: 56rem;
+    padding-block: var(--space-l);
   }
 
   .portfolio-header {
-    margin-bottom: 2.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 30%, transparent);
-  }
-
-  .portfolio-header h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
   }
 
   .portfolio-header p {
-    margin: 0;
-    max-width: 44rem;
-    font-size: 1.05rem;
-    color: var(--text-muted, #555);
+    color: var(--text-secondary);
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+
+  .project-card--featured {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 60rem) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    .project-card--featured {
+      grid-column: auto;
+    }
   }
 
   .project-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 1.4rem;
-    border-radius: 8px;
-    background-color: var(--surface-color, rgba(127, 127, 127, 0.08));
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
     border: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 25%, transparent);
-    transition:
-      border-color 0.15s ease,
-      transform 0.15s ease;
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    transition: border-color 180ms ease;
   }
 
   .project-card:hover {
-    border-color: var(--accent-color, currentColor);
-    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
   }
 
-  .card-body h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.2rem;
+  .card-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-1);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 22%, var(--border-subtle));
+  }
+
+  .card-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+  }
+
+  .card-meta {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2xs);
+  }
+
+  .card-meta h2 {
+    line-height: 1;
+    text-wrap: balance;
   }
 
   .card-title-link {
-    color: var(--text-color, inherit);
+    color: var(--primary-text);
+    font-size: var(--fs-1);
     text-decoration: none;
   }
 
   .card-title-link:hover {
-    color: var(--accent-color, #0056b3);
+    color: var(--color-state-hover);
+  }
+
+  .featured-badge {
+    align-self: flex-start;
+    flex-shrink: 0;
+    padding: 0.15rem 0.55rem;
+    font-size: var(--fs--2);
+    font-weight: 600;
+    border-radius: 999px;
+    color: var(--accent-text);
+    background: var(--accent-subtle);
+    border: 1px solid color-mix(in srgb, var(--accent-border) 45%, transparent);
   }
 
   .card-summary {
-    margin: 0 0 1.1rem;
-    font-size: 0.95rem;
-    color: var(--text-muted, #555);
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
   }
 
   .tech-tags {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    justify-content: flex-start;
+    gap: var(--space-3xs);
     list-style: none;
-    margin: 0 0 1.25rem;
-    padding: 0;
+    margin-top: auto;
+    padding-left: 0;
   }
 
   .tech-tags li {
-    padding: 0.18rem 0.55rem;
-    font-size: 0.8rem;
+    padding: 0.2rem 0.55rem;
+    font-size: var(--fs--2);
     font-weight: 600;
-    border-radius: 4px;
-    background-color: var(--bg-color, rgba(127, 127, 127, 0.12));
-    border: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 20%, transparent);
+    border-radius: var(--space-3xs);
+    color: var(--text-secondary);
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
   }
 
   .card-footer {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
-    padding-top: 1rem;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-m);
     border-top: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 20%, transparent);
-    font-size: 0.9rem;
+      color-mix(in srgb, var(--primary) 22%, var(--border-subtle));
+    font-size: var(--fs--1);
   }
 
   .read-more {
     font-weight: 600;
-    color: var(--accent-color, #0056b3);
+    color: var(--link);
     text-decoration: none;
   }
 
   .read-more:hover {
+    color: var(--color-state-hover);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.2em;
   }
 
   .external-links {
     display: flex;
-    gap: 0.85rem;
+    gap: var(--space-s);
   }
 
   .external-links a {
-    color: var(--text-muted, #555);
+    color: var(--text-secondary);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.2em;
   }
 
   .external-links a:hover {
-    color: var(--text-color, inherit);
+    color: var(--color-state-hover);
+  }
+
+  .portfolio-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
+  }
+
+  .portfolio-cta p {
+    font-size: var(--fs-0);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--space-3xs);
+    background: var(--primary);
+    color: var(--text-inverse);
+    font-size: var(--fs--1);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .cta-btn:hover {
+    background: color-mix(in srgb, var(--primary) 82%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--primary-border));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .cta-btn {
+      transition: none;
+    }
   }
 </style>
