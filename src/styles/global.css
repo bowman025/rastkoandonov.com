@@ -217,7 +217,7 @@
 
     /* Layout Container */
     --container-max: 110ch;
-    --container-gutter: var(--space-m);
+    --container-gutter: clamp(0.875rem, 3vw, var(--space-m));
   }
 
   :root[data-theme="light"] {
@@ -256,7 +256,7 @@
     min-height: 100dvh;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body:has(header [aria-expanded="true"]) {
