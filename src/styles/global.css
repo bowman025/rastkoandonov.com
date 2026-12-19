@@ -216,7 +216,7 @@
     --space-2xl-4xl: clamp(4.5rem, 2.0455rem + 10.9091vw, 10.5rem);
 
     /* Layout Container */
-    --container-max: 110ch;
+    --container-max: 80rem;
     --container-gutter: clamp(0.875rem, 3vw, var(--space-m));
   }
 
