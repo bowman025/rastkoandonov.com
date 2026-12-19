@@ -17,7 +17,7 @@ featured: false
 order: 3
 ---
 
-FindEm (Project: Where's Waldo) is a full-stack photo tagging game where players find hidden characters in detailed scenes. Built as part of [The Odin Project](https://www.theodinproject.com/lessons/nodejs-where-s-waldo-a-photo-tagging-app) curriculum.
+**FindEm (Project: Where's Waldo)** is a full-stack photo tagging game where players find hidden characters in detailed scenes. Built as part of [The Odin Project](https://www.theodinproject.com/lessons/nodejs-where-s-waldo-a-photo-tagging-app) curriculum.
 
 ## How It Works
 

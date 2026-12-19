@@ -17,7 +17,7 @@ featured: false
 order: 2
 ---
 
-Blabber (Project: Messaging App) is a full-stack real-time messaging application built as a practice project for [The Odin Project](https://www.theodinproject.com/lessons/nodejs-messaging-app).
+**Blabber (Project: Messaging App)** is a full-stack real-time messaging application built as a practice project for [The Odin Project](https://www.theodinproject.com/lessons/nodejs-messaging-app).
 
 The goal was to design and implement a production-style messaging system with **real-time updates, optimistic UI, and a clean separation between transport, state, and persistence layers**.
 

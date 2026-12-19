@@ -8,7 +8,7 @@ featured: false
 order: 4
 ---
 
-imgStack (Project: File Uploader) is a Google Drive-inspired file storage app built with Node.js and Express. Users can upload images, organise them into folders, and share folders via time-limited links.
+**imgStack (Project: File Uploader)** is a Google Drive-inspired file storage app built with Node.js and Express. Users can upload images, organise them into folders, and share folders via time-limited links.
 
 ## Features
 
