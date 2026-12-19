@@ -17,7 +17,7 @@ featured: false
 order: 2
 ---
 
-**Blabber (Project: Messaging App)** is a full-stack real-time messaging application built as a practice project for [The Odin Project](https://www.theodinproject.com/lessons/nodejs-messaging-app).
+**Blabber (Project: Messaging App)** is a full-stack real-time messaging application built as a portfolio project for [The Odin Project](https://www.theodinproject.com/lessons/nodejs-messaging-app).
 
 The goal was to design and implement a production-style messaging system with **real-time updates, optimistic UI, and a clean separation between transport, state, and persistence layers**.
 
@@ -36,30 +36,30 @@ The goal was to design and implement a production-style messaging system with **
 
 The application uses a **hybrid REST + WebSocket model**:
 
-- **REST API (Express)**
+1. **REST API (Express)**
 
-  - Authentication, conversations, message history
-  - Data persistence and validation
+- Authentication, conversations, message history
+- Data persistence and validation
 
-- **WebSockets (Socket.io)**
+2. **WebSockets (Socket.io)**
 
-  - Real-time message delivery
-  - Typing indicators and presence updates
-  - Event-based synchronization across clients
+- Real-time message delivery
+- Typing indicators and presence updates
+- Event-based synchronization across clients
 
-- **Database (PostgreSQL + Prisma)**
+3. **Database (PostgreSQL + Prisma)**
 
-  - Persistent storage for users, conversations, and messages
-  - Cursor-based pagination for efficient message loading
+- Persistent storage for users, conversations, and messages
+- Cursor-based pagination for efficient message loading
 
-- **Media Storage (Cloudinary)**
+4. **Media Storage (Cloudinary)**
 
-  - Signed upload flow for secure client-side image uploads
+- Signed upload flow for secure client-side image uploads
 
-- **Frontend (React + Zustand)**
+5. **Frontend (React + Zustand)**
 
-  - Global state split by domain (auth, conversations, messages, presence, typing)
-  - Synchronization between REST data and WebSocket events
+- Global state split by domain (auth, conversations, messages, presence, typing)
+- Synchronization between REST data and WebSocket events
 
 ## 🔄 Real-Time Event Model
 
@@ -247,5 +247,3 @@ This project focuses on building a **real-time messaging system** with emphasis 
 - client/server synchronization
 - low-latency user experience
 - clean separation of concerns
-
-Built as part of **The Odin Project** curriculum as a hands-on exploration of real-time systems in a modern full-stack JavaScript environment.
