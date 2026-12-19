@@ -85,7 +85,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   }
 
   .header-inner {
-    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -298,7 +297,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     view-transition-name: nav-indicator;
   }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 54rem) {
     .menu-toggle {
       display: inline-flex;
     }
@@ -314,15 +313,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
       display: block;
       overflow: hidden;
       pointer-events: none;
+      visibility: hidden;
       border-bottom-left-radius: var(--space-s);
       border-bottom-right-radius: var(--space-s);
+      transition: visibility 0s linear 240ms;
     }
 
-    .site-header:global(.is-scrolled) ~ .header-bottom,
-    .site-header:global(.is-unscrolling) ~ .header-bottom {
-      inset-inline: 0;
-      width: min(100% - var(--container-gutter) * 2, var(--container-max));
-      margin-inline: auto;
+    .site-header:global(.is-scrolled) .header-bottom,
+    .site-header:global(.is-unscrolling) .header-bottom {
+      position: absolute;
+      top: 100%;
+      inset-inline: -1px;
+      width: auto;
+      margin-inline: 0;
     }
 
     .nav-drawer {
@@ -339,19 +342,35 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
       padding-block: var(--space-xs);
       padding-inline: var(--space-s);
       background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-top: none;
       border-bottom-left-radius: var(--space-s);
       border-bottom-right-radius: var(--space-s);
+      box-shadow: 0 12px 20px -4px rgb(0 0 0 / 0.12);
       transform: translate3d(0, -100%, 0);
       transition: transform 240ms cubic-bezier(0.4, 0, 1, 1);
     }
 
     .header-bottom:global(.is-open) {
       pointer-events: auto;
+      visibility: visible;
+      transition: visibility 0s linear 0s;
     }
 
     .header-bottom:global(.is-open) .nav-drawer {
       transform: translate3d(0, 0, 0);
       transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .site-header:global(.is-scrolled):has(.header-bottom.is-open) {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .site-header:global(.is-scrolled)
+      .header-bottom:global(.is-open)
+      .nav-drawer {
+      border-top: 1px solid var(--border-subtle);
     }
 
     .header-bottom:not(:global(.is-open)) .nav-indicator {
@@ -381,6 +400,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   @media (prefers-reduced-motion: reduce) {
     .site-header:global(.is-unscrolling),
     .site-title,
+    .header-bottom,
     .nav-drawer,
     .menu-toggle,
     .menu-lines,
@@ -398,7 +418,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   const toggleBtn = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const navPanel = document.querySelector<HTMLElement>("#main-nav");
   const scrollThreshold = 200;
-  const mobileQuery = window.matchMedia("(max-width: 48rem)");
+  const mobileQuery = window.matchMedia("(max-width: 54rem)");
+
+  const syncHeaderBottomOffset = () => {
+    if (!header || !mobileQuery.matches) return;
+    const bottom = Math.max(
+      0,
+      Math.round(header.getBoundingClientRect().bottom),
+    );
+    document.documentElement.style.setProperty(
+      "--header-bottom-offset",
+      `${bottom}px`,
+    );
+  };
 
   if (toggleBtn && navPanel) {
     const isOpen = () => toggleBtn.getAttribute("aria-expanded") === "true";
@@ -408,6 +440,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     };
 
     const setMenuOpen = (open: boolean, returnFocus = false) => {
+      if (open) syncHeaderBottomOffset();
       toggleBtn.setAttribute("aria-expanded", String(open));
       navPanel.classList.toggle("is-open", open);
       syncInert();
@@ -459,18 +492,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     let headerHeight = header.offsetHeight;
     let unscrollTimer: number | undefined;
     let offsetFrame: number | undefined;
-
-    const syncHeaderBottomOffset = () => {
-      if (!mobileQuery.matches) return;
-      const bottom = Math.max(
-        0,
-        Math.round(header.getBoundingClientRect().bottom),
-      );
-      document.documentElement.style.setProperty(
-        "--header-bottom-offset",
-        `${bottom}px`,
-      );
-    };
 
     const scheduleOffsetSync = () => {
       if (!mobileQuery.matches || offsetFrame !== undefined) return;
@@ -550,8 +571,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
       scheduleOffsetSync();
     };
 
-    header.addEventListener("animationstart", scheduleOffsetSync);
-    header.addEventListener("animationend", scheduleOffsetSync);
     window.addEventListener("scroll", updateHeader, { passive: true });
     document.addEventListener("astro:page-load", () => {
       headerHeight = header.offsetHeight;
