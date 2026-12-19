@@ -7,8 +7,6 @@ featured: false
 order: 5
 ---
 
-# MTG Deck Analyzer
-
 **MTG Deck Analyzer** is a command-line tool that analyzes Magic: The Gathering decklists using the [Scryfall API](https://scryfall.com/docs/api).
 
 ## Features
