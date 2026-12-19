@@ -1,26 +1,40 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
 import Layout from "./Layout.astro";
 
 interface Props {
   project: CollectionEntry<"portfolio">;
 }
 
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../portfolio/screenshots/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
+
 const { project } = Astro.props;
 const { title, summary, stack, repoUrl, demoUrl } = project.data;
+
+const base = project.id.replace(/\.[^.]+$/, "");
+const screenshotPattern = new RegExp(`(^|/)${base}-screenshot\\.[^.]+$`);
+const shot = Object.entries(screenshots).find(([path]) =>
+  screenshotPattern.test(path),
+)?.[1].default;
 ---
 
 <Layout title={`${title} — Portfolio`}>
-  <article class="project-detail">
+  <article class="project-detail container">
     <header class="project-header">
       <a href="/portfolio" class="back-link">
-        &larr; Back to Portfolio
+        <span aria-hidden="true">&larr;</span> Back to Portfolio
       </a>
-      <h1>{title}</h1>
+
+      <h1 class="page-title page-title--wipe page-title--rule">{title}</h1>
+
       <p class="project-summary">{summary}</p>
 
-      <ul class="tech-tags" aria-label="Technologies used">
-        {stack.map((tech: any) => (
+      <ul class="tech-tags" aria-label={`Technologies used in ${title}`}>
+        {stack.map((tech: string) => (
           <li>{tech}</li>
         ))}
       </ul>
@@ -47,6 +61,17 @@ const { title, summary, stack, repoUrl, demoUrl } = project.data;
       </div>
     </header>
 
+    {shot && (
+      <figure class="project-hero-media">
+        <Image
+          src={shot}
+          alt={`${title} interface screenshot`}
+          widths={[800, 1280]}
+          sizes="(min-width: 56rem) calc(56rem - 2rem), calc(100vw - 2rem)"
+        />
+      </figure>
+    )}
+
     <div class="readme-body">
       <slot />
     </div>
@@ -55,106 +80,206 @@ const { title, summary, stack, repoUrl, demoUrl } = project.data;
 
 <style>
   .project-detail {
-    max-width: 52rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem;
-    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-width: 56rem;
+    padding-block: var(--space-l);
   }
 
   .back-link {
-    display: inline-block;
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-    color: var(--text-muted, #555);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    align-self: flex-start;
+    margin-bottom: var(--space-xs);
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
     text-decoration: none;
   }
 
   .back-link:hover {
-    color: var(--accent-color, currentColor);
+    color: var(--color-state-hover);
   }
 
   .project-header {
-    padding-bottom: 1.5rem;
-    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding-bottom: var(--space-m);
     border-bottom: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 30%, transparent);
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
   }
 
   .project-header h1 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    display: block;
+    width: 100%;
+    line-height: 1.12;
   }
 
   .project-summary {
-    margin: 0 0 1rem;
-    font-size: 1.05rem;
-    color: var(--text-muted, #555);
+    color: var(--text-secondary);
   }
 
   .tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: var(--space-3xs);
     list-style: none;
-    margin: 0 0 1.25rem;
-    padding: 0;
+    padding-left: 0;
   }
 
   .tech-tags li {
-    padding: 0.2rem 0.6rem;
-    font-size: 0.82rem;
+    padding: 0.2rem 0.55rem;
+    font-size: var(--fs--2);
     font-weight: 600;
-    border-radius: 4px;
-    background-color: var(--surface-color, rgba(127, 127, 127, 0.12));
+    border-radius: var(--space-3xs);
+    color: var(--text-secondary);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
   }
 
   .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--space-xs);
   }
 
-  .project-links a {
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2xs) var(--space-m);
+    border-radius: var(--space-3xs);
+    font-size: var(--fs--1);
     font-weight: 600;
-    border-radius: 6px;
     text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
   }
 
   .btn-primary {
-    background-color: var(--accent-color, #0056b3);
-    color: var(--bg-color, #ffffff);
+    background: var(--primary);
+    color: var(--text-inverse);
+    border: 1px solid var(--primary-border);
+  }
+
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--primary) 82%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--primary-border));
   }
 
   .btn-secondary {
-    color: var(--text-color, #1a1a1a);
+    background: var(--surface-2);
+    color: var(--text-primary);
     border: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 35%, transparent);
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
   }
 
-  /* Style rendered Markdown inside <slot /> */
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
+    color: var(--color-state-hover);
+  }
+
+  .project-hero-media {
+    overflow: hidden;
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+  }
+
+  .project-hero-media :global(img) {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .readme-body {
+    padding: var(--space-l);
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+  }
+
   .readme-body :global(h2) {
-    margin: 2rem 0 0.75rem;
-    padding-bottom: 0.3rem;
+    margin-top: var(--space-l);
+    margin-bottom: var(--space-xs);
+    padding-bottom: var(--space-3xs);
+    font-size: var(--fs-1);
+    color: var(--primary-text);
     border-bottom: 1px solid
-      color-mix(in srgb, var(--text-muted, #666) 25%, transparent);
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+  }
+
+  .readme-body :global(> h2:first-child) {
+    margin-top: 0;
   }
 
   .readme-body :global(h3) {
-    margin: 1.5rem 0 0.5rem;
+    margin-top: var(--space-m);
+    margin-bottom: var(--space-2xs);
+    font-size: var(--fs-0);
+  }
+
+  .readme-body :global(p + p) {
+    margin-top: var(--space-s);
+  }
+
+  .readme-body :global(:is(p, li)) {
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .readme-body :global(a) {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    transition: color 180ms ease;
+  }
+
+  .readme-body :global(a:hover) {
+    color: var(--accent-text);
+  }
+
+  .readme-body :global(ul),
+  .readme-body :global(ol) {
+    margin-top: var(--space-xs);
+    padding-left: 1.15rem;
+  }
+
+  .readme-body :global(li::marker) {
+    color: var(--accent-text);
+  }
+
+  .readme-body :global(:not(pre) > code) {
+    overflow-wrap: anywhere;
   }
 
   .readme-body :global(pre) {
-    padding: 1rem;
-    border-radius: 6px;
+    margin-top: var(--space-s);
+    padding: var(--space-s);
+    border-radius: var(--space-3xs);
     overflow-x: auto;
-    background-color: var(--surface-color, #1e1e1e);
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
   }
 
   .readme-body :global(img) {
-    max-width: 100%;
-    height: auto;
-    border-radius: 6px;
+    margin-top: var(--space-s);
+    border-radius: var(--space-3xs);
+    border: 1px solid var(--border-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-secondary,
+    .readme-body :global(a) {
+      transition: none;
+    }
   }
 </style>
