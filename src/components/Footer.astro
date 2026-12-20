@@ -65,10 +65,10 @@ const isNavActive = (href: string) =>
 
 <style>
   .site-footer {
-    background-color: var(--surface-2);
-    border-top: 2px solid var(--primary-border);
-    padding-block: var(--space-l) var(--space-m);
     margin-top: var(--space-2xl);
+    padding-block: var(--space-l) var(--space-m);
+    border-top: 2px solid var(--primary-border);
+    background-color: var(--surface-2);
   }
 
   .footer-inner {
@@ -93,22 +93,22 @@ const isNavActive = (href: string) =>
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    text-align: left;
     gap: var(--space-2xs);
   }
 
   .site-title {
+    width: fit-content;
+    color: var(--text-primary);
     font-size: var(--fs-2);
     font-weight: 700;
     line-height: 1;
-    color: var(--text-primary);
-    text-decoration: none;
     letter-spacing: -0.088em;
-    width: fit-content;
+    text-decoration: none;
     transition: color 180ms ease;
   }
 
-  .site-title:hover {
+  .site-title:hover,
+  .footer-nav-link:hover {
     color: var(--primary-text);
   }
 
@@ -118,7 +118,6 @@ const isNavActive = (href: string) =>
   }
 
   .footer-tagline {
-    margin: 0;
     max-width: 34ch;
     font-size: var(--fs--1);
     color: var(--text-secondary);
@@ -128,17 +127,16 @@ const isNavActive = (href: string) =>
     justify-self: end;
     width: fit-content;
     max-width: 100%;
-    text-align: left;
     min-width: 0;
   }
 
   .footer-heading {
+    margin-bottom: var(--space-2xs);
     font-size: var(--fs--2);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--primary-text);
-    margin: 0 0 var(--space-2xs);
   }
 
   .footer-nav-list {
@@ -146,22 +144,17 @@ const isNavActive = (href: string) =>
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3xs);
-    list-style: none;
-    margin: 0;
     padding: 0;
+    list-style: none;
   }
 
   .footer-nav-link {
     display: inline-block;
+    padding-block: 0.15rem;
     font-size: var(--fs--1);
     color: var(--text-secondary);
     text-decoration: none;
-    padding-block: 0.15rem;
     transition: color 180ms ease;
-  }
-
-  .footer-nav-link:hover {
-    color: var(--primary-text);
   }
 
   .footer-nav-link.active {
@@ -203,17 +196,16 @@ const isNavActive = (href: string) =>
   }
 
   .footer-base {
-    padding-top: var(--space-s);
-    border-top: 1px solid var(--border-subtle);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-s);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--border-subtle);
   }
 
   .copyright {
-    margin: 0;
     font-size: var(--fs--2);
     color: var(--text-muted);
   }
