@@ -106,34 +106,24 @@ const services = [
     padding-block: var(--space-l);
   }
 
-  .services-page :is(p, li) {
-    max-width: none;
-  }
-
   .services-header {
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
   }
 
-  .services-header h1 {
-    margin: 0;
-  }
-
   .services-header p {
-    margin: 0;
     color: var(--text-secondary);
   }
 
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-m);
   }
 
-  @media (max-width: 44rem) {
+  @media (min-width: 44rem) {
     .services-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -154,7 +144,6 @@ const services = [
   }
 
   .service-card h2 {
-    margin: 0;
     padding-bottom: var(--space-2xs);
     border-bottom: 1px solid
       color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
@@ -162,8 +151,8 @@ const services = [
     color: var(--primary-text);
   }
 
-  .service-summary {
-    margin: 0;
+  .service-summary,
+  .service-list {
     font-size: var(--fs--1);
     color: var(--text-secondary);
   }
@@ -172,10 +161,7 @@ const services = [
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    margin: 0;
     padding-left: 1.15rem;
-    font-size: var(--fs--1);
-    color: var(--text-secondary);
   }
 
   .service-list li::marker {
@@ -195,10 +181,7 @@ const services = [
   }
 
   .services-cta p {
-    margin: 0;
-    font-size: var(--fs-0);
     font-weight: 600;
-    color: var(--text-primary);
   }
 
   .cta-btn {
@@ -209,7 +192,7 @@ const services = [
     border: 1px solid var(--primary-border);
     border-radius: var(--space-3xs);
     background: var(--primary);
-    color: var(--text-inverse);
+    color: var(--primary-on-fill);
     font-size: var(--fs--1);
     font-weight: 600;
     text-decoration: none;
