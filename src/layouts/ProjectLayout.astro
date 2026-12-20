@@ -25,10 +25,6 @@ const shot = Object.entries(screenshots).find(([path]) =>
 <Layout title={`${title} — Portfolio`}>
   <article class="project-detail container">
     <header class="project-header">
-      <a href="/portfolio" class="back-link">
-        <span aria-hidden="true">&larr;</span> Back to Portfolio
-      </a>
-
       <h1 class="page-title page-title--wipe page-title--rule">{title}</h1>
 
       <p class="project-summary">{summary}</p>
@@ -58,6 +54,9 @@ const shot = Object.entries(screenshots).find(([path]) =>
         >
           GitHub Repository
         </a>
+        <a href="/portfolio" class="back-link back-link--header">
+          <span aria-hidden="true">&larr;</span> Back to Portfolio
+        </a>
       </div>
     </header>
 
@@ -75,6 +74,12 @@ const shot = Object.entries(screenshots).find(([path]) =>
     <div class="readme-body">
       <slot />
     </div>
+
+    <footer class="project-footer">
+      <a href="/portfolio" class="back-link">
+        <span aria-hidden="true">&larr;</span> Back to Portfolio
+      </a>
+    </footer>
   </article>
 </Layout>
 
@@ -100,11 +105,10 @@ const shot = Object.entries(screenshots).find(([path]) =>
     display: inline-flex;
     align-items: center;
     gap: var(--space-3xs);
-    align-self: flex-start;
-    margin-bottom: var(--space-xs);
     font-size: var(--fs--1);
     color: var(--text-secondary);
     text-decoration: none;
+    transition: color 180ms ease;
   }
 
   .back-link:hover {
@@ -136,7 +140,14 @@ const shot = Object.entries(screenshots).find(([path]) =>
   .project-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-xs);
+  }
+
+  @media (min-width: 36rem) {
+    .back-link--header {
+      margin-left: auto;
+    }
   }
 
   .btn-primary,
@@ -269,7 +280,14 @@ const shot = Object.entries(screenshots).find(([path]) =>
     border: 1px solid var(--border-subtle);
   }
 
+  .project-footer {
+    display: flex;
+    align-items: center;
+    padding-top: var(--space-xs);
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .back-link,
     .btn-primary,
     .btn-secondary,
     .readme-body :global(a) {
