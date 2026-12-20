@@ -123,18 +123,18 @@ const shot = Object.entries(screenshots).find(([path]) =>
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3xs);
-    list-style: none;
     padding-left: 0;
+    list-style: none;
   }
 
   .tech-tags li {
     padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-3xs);
+    background: var(--surface-2);
+    color: var(--text-secondary);
     font-size: var(--fs--2);
     font-weight: 600;
-    border-radius: var(--space-3xs);
-    color: var(--text-secondary);
-    background: var(--surface-2);
-    border: 1px solid var(--border-subtle);
   }
 
   .project-links {
@@ -166,9 +166,9 @@ const shot = Object.entries(screenshots).find(([path]) =>
   }
 
   .btn-primary {
-    background: var(--primary);
-    color: var(--text-inverse);
     border: 1px solid var(--primary-border);
+    background: var(--primary);
+    color: var(--primary-on-fill);
   }
 
   .btn-primary:hover {
@@ -177,10 +177,10 @@ const shot = Object.entries(screenshots).find(([path]) =>
   }
 
   .btn-secondary {
-    background: var(--surface-2);
-    color: var(--text-primary);
     border: 1px solid
       color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    background: var(--surface-2);
+    color: var(--text-primary);
   }
 
   .btn-secondary:hover {
@@ -188,36 +188,35 @@ const shot = Object.entries(screenshots).find(([path]) =>
     color: var(--color-state-hover);
   }
 
-  .project-hero-media {
-    overflow: hidden;
-    border-radius: var(--space-2xs);
-    background: var(--surface-2);
+  .project-hero-media,
+  .readme-body {
     border: 1px solid
       color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+  }
+
+  .project-hero-media {
+    overflow: hidden;
   }
 
   .project-hero-media :global(img) {
     width: 100%;
-    max-width: 100%;
     height: auto;
   }
 
   .readme-body {
     padding: var(--space-l);
-    border-radius: var(--space-2xs);
-    background: var(--surface-2);
-    border: 1px solid
-      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
   }
 
   .readme-body :global(h2) {
     margin-top: var(--space-l);
     margin-bottom: var(--space-xs);
     padding-bottom: var(--space-3xs);
-    font-size: var(--fs-1);
-    color: var(--primary-text);
     border-bottom: 1px solid
       color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    font-size: var(--fs-1);
+    color: var(--primary-text);
   }
 
   .readme-body :global(> h2:first-child) {
@@ -230,8 +229,12 @@ const shot = Object.entries(screenshots).find(([path]) =>
     font-size: var(--fs-0);
   }
 
-  .readme-body :global(p + p) {
+  .readme-body :global(p) {
     margin-top: var(--space-s);
+  }
+
+  .readme-body :global(> p:first-child) {
+    margin-top: 0;
   }
 
   .readme-body :global(:is(p, li)) {
@@ -241,7 +244,6 @@ const shot = Object.entries(screenshots).find(([path]) =>
 
   .readme-body :global(a) {
     color: var(--link);
-    text-decoration: underline;
     text-underline-offset: 0.2em;
     overflow-wrap: anywhere;
     transition: color 180ms ease;
@@ -251,10 +253,13 @@ const shot = Object.entries(screenshots).find(([path]) =>
     color: var(--accent-text);
   }
 
-  .readme-body :global(ul),
-  .readme-body :global(ol) {
+  .readme-body :global(:is(ul, ol)) {
     margin-top: var(--space-xs);
     padding-left: 1.15rem;
+  }
+
+  .readme-body :global(li + li) {
+    margin-top: var(--space-3xs);
   }
 
   .readme-body :global(li::marker) {
@@ -262,22 +267,28 @@ const shot = Object.entries(screenshots).find(([path]) =>
   }
 
   .readme-body :global(:not(pre) > code) {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-3xs);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: 0.9em;
     overflow-wrap: anywhere;
   }
 
   .readme-body :global(pre) {
     margin-top: var(--space-s);
     padding: var(--space-s);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--space-3xs);
     overflow-x: auto;
     background: var(--surface-1);
-    border: 1px solid var(--border-subtle);
   }
 
   .readme-body :global(img) {
     margin-top: var(--space-s);
-    border-radius: var(--space-3xs);
     border: 1px solid var(--border-subtle);
+    border-radius: var(--space-3xs);
   }
 
   .project-footer {
