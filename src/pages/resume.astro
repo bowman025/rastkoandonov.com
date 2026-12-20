@@ -547,10 +547,6 @@ const certifications = [
     padding-block: var(--space-l);
   }
 
-  .resume :is(p, li) {
-    max-width: none;
-  }
-
   .resume-header {
     display: flex;
     flex-wrap: wrap;
@@ -572,24 +568,25 @@ const certifications = [
     min-width: 0;
   }
 
-  .resume-header h1 {
-    margin: 0;
-  }
-
   .resume-contact {
     display: grid;
-    grid-template-columns: repeat(3, max-content);
     gap: var(--space-2xs) var(--space-m);
     font-style: normal;
     font-size: var(--fs--1);
     color: var(--text-secondary);
   }
 
+  @media (min-width: 42rem) {
+    .resume-contact {
+      grid-template-columns: repeat(3, max-content);
+    }
+  }
+
   .contact-item {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3xs);
-    color: var(--text-secondary);
+    color: inherit;
     text-decoration: none;
     overflow-wrap: anywhere;
     transition: color 180ms ease;
@@ -606,12 +603,6 @@ const certifications = [
     color: var(--primary-text);
   }
 
-  @media (max-width: 42rem) {
-    .resume-contact {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .download-btn {
     display: inline-flex;
     align-items: center;
@@ -620,7 +611,7 @@ const certifications = [
     border: 1px solid var(--primary-border);
     border-radius: var(--space-3xs);
     background: var(--primary);
-    color: var(--surface-1);
+    color: var(--primary-on-fill);
     font-size: var(--fs--1);
     font-weight: 600;
     text-decoration: none;
@@ -645,7 +636,6 @@ const certifications = [
   }
 
   .resume-section h2 {
-    margin: 0;
     padding-bottom: var(--space-2xs);
     border-bottom: 1px solid
       color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
@@ -654,11 +644,12 @@ const certifications = [
   }
 
   .resume-section > p {
-    margin: 0;
     color: var(--text-secondary);
   }
 
-  .resume-note {
+  .resume-note,
+  .entry-meta,
+  .entry-summary {
     font-size: var(--fs--1);
     color: var(--text-secondary);
   }
@@ -684,15 +675,19 @@ const certifications = [
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    margin: 0;
   }
 
   .skills-row {
     display: grid;
-    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
     gap: var(--space-3xs) var(--space-m);
     padding-block: var(--space-3xs);
     border-bottom: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 38rem) {
+    .skills-row {
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    }
   }
 
   .skills-row:last-child {
@@ -700,22 +695,17 @@ const certifications = [
     padding-bottom: 0;
   }
 
-  .skills-row dt {
+  .skills-row dt,
+  .skills-row dd {
     font-size: var(--fs--1);
+  }
+
+  .skills-row dt {
     font-weight: 700;
-    color: var(--text-primary);
   }
 
   .skills-row dd {
-    margin: 0;
-    font-size: var(--fs--1);
     color: var(--text-secondary);
-  }
-
-  @media (max-width: 38rem) {
-    .skills-row {
-      grid-template-columns: 1fr;
-    }
   }
 
   .entries-stack {
@@ -744,9 +734,7 @@ const certifications = [
   }
 
   .entry-header h3 {
-    margin: 0;
     font-size: var(--fs-0);
-    color: var(--text-primary);
   }
 
   .entry-meta {
@@ -754,15 +742,6 @@ const certifications = [
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3xs) var(--space-2xs);
-    margin: 0;
-    font-size: var(--fs--1);
-    color: var(--text-secondary);
-  }
-
-  .entry-summary {
-    margin: 0;
-    font-size: var(--fs--1);
-    color: var(--text-secondary);
   }
 
   .resume-bullets,
@@ -770,14 +749,9 @@ const certifications = [
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
-    margin: 0;
     padding-left: 1.25rem;
-    color: var(--text-secondary);
-  }
-
-  .resume-bullets li,
-  .compact-list li {
     font-size: var(--fs--1);
+    color: var(--text-secondary);
   }
 
   .resume-bullets li::marker,
