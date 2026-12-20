@@ -47,12 +47,12 @@
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
     padding: var(--space-3xs);
+    border: 0;
     border-radius: var(--space-3xs);
+    background: transparent;
     color: var(--text-primary);
+    cursor: pointer;
     transition: background-color 180ms ease;
   }
 
@@ -60,12 +60,8 @@
     background-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
   }
 
-  .icon {
+  .sun {
     display: none;
-  }
-
-  .moon {
-    display: block;
   }
 
   :global(:root[data-theme="dark"]) .moon {
