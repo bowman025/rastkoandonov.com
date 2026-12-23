@@ -18,4 +18,19 @@ const portfolio = defineCollection({
   }),
 });
 
-export const collections = { portfolio };
+const blog = defineCollection({
+  loader: glob({
+    pattern: ["**/*.md", "!assets/**"],
+    base: "./src/blog",
+  }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { portfolio, blog };
