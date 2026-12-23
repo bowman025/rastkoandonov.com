@@ -1,0 +1,278 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = (
+  await getCollection("blog", ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  )
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+---
+
+<Layout title="Blog — Rastko Andonov">
+  <section class="blog-page container" aria-labelledby="blog-heading">
+    <header class="blog-header">
+      <h1
+        id="blog-heading"
+        class="page-title page-title--wipe page-title--rule"
+      >
+        Blog
+      </h1>
+      <p>
+        Notes on whatever I'm building, reading, listening to, or thinking
+        through.
+      </p>
+    </header>
+
+    {posts.length === 0 ? (
+      <div class="blog-empty">
+        <h2>First posts are in the works</h2>
+        <p>No published articles yet.</p>
+      </div>
+    ) : (
+      <ol class="post-list">
+        {posts.map((post) => (
+          <li class="post-row">
+            <article class="post-entry">
+              <div class="post-meta">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                {post.data.draft && <span class="draft-badge">Draft</span>}
+              </div>
+
+              <div class="post-main">
+                <h2>
+                  <a href={`/blog/${post.id}`} class="post-title-link">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="post-summary">{post.data.summary}</p>
+                {post.data.tags.length > 0 && (
+                  <ul
+                    class="post-tags"
+                    aria-label={`Tags for ${post.data.title}`}
+                  >
+                    {post.data.tags.map((tag: string) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    <div class="blog-cta">
+      <p>Want to talk about something I wrote?</p>
+      <a href="/contact" class="cta-btn">
+        <span>Get in Touch</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .blog-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    max-width: 56rem;
+    padding-block: var(--space-l);
+  }
+
+  .blog-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .blog-header p {
+    color: var(--text-secondary);
+  }
+
+  .blog-empty {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-l);
+    border: 1px dashed
+      color-mix(in srgb, var(--primary) 35%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+  }
+
+  .blog-empty h2 {
+    font-size: var(--fs-1);
+    color: var(--primary-text);
+  }
+
+  .blog-empty p {
+    color: var(--text-secondary);
+  }
+
+  .post-list {
+    padding-left: 0;
+    list-style: none;
+    border-top: 1px solid
+      color-mix(in srgb, var(--primary) 24%, var(--border-subtle));
+  }
+
+  .post-row {
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 24%, var(--border-subtle));
+  }
+
+  .post-entry {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-m);
+  }
+
+  @media (min-width: 44rem) {
+    .post-entry {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      column-gap: var(--space-l);
+      align-items: baseline;
+    }
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--fs--1);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .draft-badge {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent-border) 45%, transparent);
+    border-radius: 999px;
+    background: var(--accent-subtle);
+    color: var(--accent-text);
+    font-size: var(--fs--2);
+    font-weight: 600;
+  }
+
+  .post-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-width: 0;
+  }
+
+  .post-main h2 {
+    font-size: var(--fs-1);
+    line-height: 1.2;
+  }
+
+  .post-title-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .post-row:hover .post-title-link,
+  .post-title-link:hover,
+  .post-title-link:focus-visible {
+    color: var(--primary-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .post-summary {
+    font-size: var(--fs--1);
+    color: var(--text-secondary);
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    margin-top: var(--space-3xs);
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .post-tags li {
+    font-size: var(--fs--2);
+    color: var(--text-muted);
+  }
+
+  .post-tags li::before {
+    content: "#";
+    margin-right: 0.1rem;
+    color: var(--accent-text);
+  }
+
+  .blog-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
+  }
+
+  .blog-cta p {
+    font-weight: 600;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--primary-border);
+    border-radius: var(--space-3xs);
+    background: var(--primary);
+    color: var(--primary-on-fill);
+    font-size: var(--fs--1);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .cta-btn:hover {
+    background: color-mix(in srgb, var(--primary) 82%, var(--accent));
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--primary-border));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-title-link,
+    .cta-btn {
+      transition: none;
+    }
+  }
+</style>
