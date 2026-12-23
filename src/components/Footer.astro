@@ -4,6 +4,7 @@ import { NAV_ITEMS } from "../data/navigation";
 
 const currentYear = new Date().getFullYear();
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isHomePage = currentPath === "/";
 
 const isNavActive = (href: string) =>
   href === "/"
@@ -11,7 +12,13 @@ const isNavActive = (href: string) =>
     : currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-footer={isHomePage ? "" : undefined}>
+  {isHomePage && (
+    <div class="beaver-track" aria-hidden="true">
+      <div class="beaver-sprite"></div>
+    </div>
+  )}
+
   <div class="footer-inner container">
     <div class="footer-layout">
       <div class="footer-brand">
@@ -111,6 +118,62 @@ const isNavActive = (href: string) =>
       color-mix(in srgb, var(--primary) 55%, var(--accent)) 55%,
       var(--accent-border) 100%
     );
+  }
+
+  /* Beaver Runner Track */
+  .beaver-track {
+    position: absolute;
+    bottom: 100%;
+    inset-inline: 0;
+    height: 100px;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: inline-size;
+  }
+
+  .beaver-sprite {
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    width: 90px;
+    height: 120px;
+    background-image: url("/images/beaver-sprite.png");
+    background-size: 600% 100%;
+    background-repeat: no-repeat;
+    transform: translateX(-90px);
+    will-change: transform, background-position;
+  }
+
+  .site-footer.is-beaver-running .beaver-sprite {
+    animation:
+      beaverStride 0.4s steps(6) infinite,
+      beaverCross 4s linear 1 forwards;
+  }
+
+  @keyframes beaverStride {
+    from {
+      background-position: 0% 0;
+    }
+    to {
+      background-position: 120% 0;
+    }
+  }
+
+  @keyframes beaverCross {
+    0% {
+      transform: translateX(-90px);
+    }
+    100% {
+      transform: translateX(calc(100cqw + 90px));
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .site-footer.is-beaver-running .beaver-sprite {
+      animation:
+        beaverStride 0.3s steps(6) infinite,
+        beaverCross 2.6s linear 1 forwards;
+    }
   }
 
   .footer-inner {
@@ -264,5 +327,47 @@ const isNavActive = (href: string) =>
     .footer-nav-link {
       transition: none;
     }
+
+    .beaver-sprite {
+      display: none;
+    }
   }
 </style>
+
+<script>
+  function initFooterBeaver() {
+    const footer = document.querySelector<HTMLElement>("[data-footer]");
+    if (!footer || footer.dataset.beaverRan === "true") return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const sprite = footer.querySelector<HTMLElement>(".beaver-sprite");
+    sprite?.addEventListener("animationend", (e) => {
+      if (e.animationName.includes("beaverCross")) {
+        sprite.style.display = "none";
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            footer.classList.add("is-beaver-running");
+            footer.dataset.beaverRan = "true";
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      {
+        rootMargin: "0px 0px -20px 0px",
+        threshold: 0,
+      },
+    );
+
+    observer.observe(footer);
+  }
+
+  initFooterBeaver();
+  document.addEventListener("astro:page-load", initFooterBeaver);
+</script>
