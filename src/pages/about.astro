@@ -14,9 +14,9 @@ import Layout from "../layouts/Layout.astro";
         About Me
       </h1>
       <p>
-        Adaptable and analytical Full-Stack Developer with a background in
-        linguistics and over a decade of translation, enterprise-grade
-        localization, data processing and LLM evaluation experience.
+        I'm a full-stack developer equally invested in crafting thoughtful,
+        accessible and beautiful interfaces and architecting safe, performant
+        backend systems.
       </p>
     </header>
 
@@ -40,26 +40,43 @@ import Layout from "../layouts/Layout.astro";
       <div class="about-copy">
         <h2>Background</h2>
         <p>
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nostrum,
-          eos. Reiciendis neque eligendi fugiat laborum aliquam quo aliquid
-          adipisci quae magnam asperiores. Optio voluptas quasi cum quia
-          suscipit sed impedit.
+          Before focusing full-time on software engineering, I spent over a
+          decade in translation, enterprise localization, data processing, and
+          AI output evaluation. Analyzing complex linguistic systems and
+          catching subtle edge cases in machine-generated content shaped how I
+          approach code: clarity at the boundaries, strict data integrity, and
+          zero tolerance for avoidable ambiguity.
+        </p>
+        <p>
+          Today, I build across the stack with TypeScript, Go, and an array of
+          libraries, frameworks and tools—bridging clean, responsive frontends
+          with well-tested backend architectures.
         </p>
 
-        <h2>How I Work</h2>
+        <h2>How I Build</h2>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minus saepe
-          quidem est repudiandae iure delectus dolore temporibus non deleniti in
-          adipisci magni obcaecati voluptates at illum molestias, quibusdam,
-          repellat quaerat!
+          I favor pragmatic architecture over unnecessary complexity. Whether
+          I'm sharing end-to-end Zod validation across a monorepo, designing
+          ephemeral database sandboxes, or writing vanilla CSS with minimal
+          third-party dependencies, my goal is software that stays fast,
+          predictable, and easy to maintain.
+        </p>
+        <p>
+          Alongside traditional full-stack development, I actively integrate
+          local agentic workflows, MCP tools, and structured specs into my daily
+          process to ship faster while keeping quality high.
         </p>
 
-        <h2>Tech Stack</h2>
+        <h2>Beyond the Terminal</h2>
         <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Pariatur,
-          numquam voluptatem, unde quisquam voluptate doloremque reprehenderit
-          earum soluta reiciendis aliquid tenetur cupiditate et deserunt ab
-          molestiae, doloribus accusamus libero veniam?
+          Music is at the center of who I am—from progressive rock and jazz
+          fusion to synthwave. I love listening to deep, rewarding music,
+          playing the guitar, and dabbling in audio production. That same
+          appreciation for deliberate craft carries over into my affinity for
+          cinema over casual blockbusters, as well as a reading habit split
+          between novels, anthropological and political literature, and,
+          increasingly, programming books. When I need a break from screens and
+          speakers altogether, I head out for a hike in the woods.
         </p>
       </div>
     </article>
@@ -190,6 +207,10 @@ import Layout from "../layouts/Layout.astro";
 
   .about-copy p {
     overflow-wrap: anywhere;
+  }
+
+  .about-copy p + p {
+    margin-top: var(--space-xs);
   }
 
   @media (min-width: 40rem) {
