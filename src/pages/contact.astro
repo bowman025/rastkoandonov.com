@@ -64,10 +64,12 @@ import SocialLinks from "../components/SocialLinks.astro";
       </button>
     </form>
 
-    <div class="social-row">
-      <p class="social-label">Or connect directly:</p>
+    <section class="social-row" aria-labelledby="direct-contact-heading">
+      <h2 id="direct-contact-heading" class="social-label">
+        Connect Directly
+      </h2>
       <SocialLinks />
-    </div>
+    </section>
   </section>
 </Layout>
 
@@ -168,13 +170,28 @@ import SocialLinks from "../components/SocialLinks.astro";
   .social-row {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
-    padding-top: var(--space-m);
-    border-top: 1px solid var(--border-subtle);
+    gap: var(--space-s);
+    padding: var(--space-l);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
   }
 
   .social-label {
-    font-size: var(--fs--1);
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    font-size: var(--fs-1);
+    color: var(--primary-text);
+  }
+
+  @media (min-width: 36rem) {
+    .social-row :global(.social-list) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-m);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
