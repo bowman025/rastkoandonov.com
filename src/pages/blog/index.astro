@@ -27,8 +27,8 @@ const formatDate = (date: Date) =>
         Blog
       </h1>
       <p>
-        Notes on whatever I'm building, reading, listening to, or thinking
-        through.
+        Notes on whatever I'm building, questioning, or thinking through. Or
+        something completely different.
       </p>
     </header>
 
@@ -136,27 +136,36 @@ const formatDate = (date: Date) =>
   }
 
   .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
     padding-left: 0;
     list-style: none;
-    border-top: 1px solid
-      color-mix(in srgb, var(--primary) 24%, var(--border-subtle));
   }
 
   .post-row {
-    border-bottom: 1px solid
+    padding-inline: var(--space-s);
+    border: 1px solid
       color-mix(in srgb, var(--primary) 24%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+    transition: border-color 180ms ease;
+  }
+
+  .post-row:hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
   }
 
   .post-entry {
     display: grid;
     gap: var(--space-2xs);
-    padding-block: var(--space-m);
+    padding-block: var(--space-xs);
   }
 
   @media (min-width: 44rem) {
     .post-entry {
       grid-template-columns: max-content minmax(0, 1fr);
-      column-gap: var(--space-m);
+      column-gap: var(--space-s);
       align-items: baseline;
     }
   }
@@ -198,10 +207,15 @@ const formatDate = (date: Date) =>
     transition: color 180ms ease;
   }
 
-  .post-row:hover .post-title-link,
+  .post-title-link {
+    color: var(--primary-text);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
   .post-title-link:hover,
   .post-title-link:focus-visible {
-    color: var(--primary-text);
+    color: var(--color-state-hover);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
