@@ -302,6 +302,11 @@
   small {
     font-size: var(--fs--1);
   }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 36%, transparent);
+    color: var(--text-primary);
+  }
 }
 
 /* Third-Party / Global Component Overrides & Shared Components */
@@ -318,6 +323,8 @@
   .page-title {
     position: relative;
     display: inline-block;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
     color: var(--text-primary);
     --title-wipe-duration: 2200ms;
     --title-line-delay: 480ms;
