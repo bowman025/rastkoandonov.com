@@ -65,10 +65,52 @@ const isNavActive = (href: string) =>
 
 <style>
   .site-footer {
+    --footer-mist-left: light-dark(
+      color-mix(in srgb, var(--primary) 6%, transparent),
+      color-mix(in srgb, var(--primary) 11%, transparent)
+    );
+    --footer-mist-center: light-dark(
+      color-mix(in srgb, var(--primary) 4.5%, transparent),
+      color-mix(in srgb, var(--primary) 7%, transparent)
+    );
+    --footer-mist-right: light-dark(
+      color-mix(in srgb, var(--accent) 5.5%, transparent),
+      color-mix(in srgb, var(--accent) 9%, transparent)
+    );
+    position: relative;
     margin-top: var(--space-2xl);
     padding-block: var(--space-l) var(--space-m);
-    border-top: 2px solid var(--primary-border);
-    background-color: var(--surface-2);
+    background:
+      radial-gradient(
+        60% 95% at 15% 0%,
+        var(--footer-mist-left) 0%,
+        transparent 75%
+      ),
+      radial-gradient(
+        75% 85% at 50% 0%,
+        var(--footer-mist-center) 0%,
+        transparent 75%
+      ),
+      radial-gradient(
+        60% 95% at 85% 0%,
+        var(--footer-mist-right) 0%,
+        transparent 75%
+      ),
+      var(--surface-2);
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--primary-border) 0%,
+      color-mix(in srgb, var(--primary) 55%, var(--accent)) 55%,
+      var(--accent-border) 100%
+    );
   }
 
   .footer-inner {
