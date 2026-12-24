@@ -597,8 +597,13 @@ const { ariaLabel = "Wireframe portrait of Rastko Andonov" } = Astro.props;
       let rafId: number | undefined;
 
       const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+      const isMotionPaused = () => trackScope.dataset.motionPaused === "true";
 
       const animate = (timestamp = 0) => {
+        if (isMotionPaused()) {
+          rafId = undefined;
+          return;
+        }
         // Gentle ambient 3D scan on touch devices when user isn't touching or tilting
         if (isTouchDevice && !isTracking && !gyroActive) {
           const t = timestamp * 0.0012;
@@ -670,6 +675,8 @@ const { ariaLabel = "Wireframe portrait of Rastko Andonov" } = Astro.props;
       };
 
       const onScopePointerMove = (e: PointerEvent) => {
+        if (isMotionPaused()) return;
+
         updateFromClientCoords(e.clientX, e.clientY);
 
         const rect = wrapper.getBoundingClientRect();
@@ -728,6 +735,7 @@ const { ariaLabel = "Wireframe portrait of Rastko Andonov" } = Astro.props;
       };
 
       const onDeviceOrientation = (e: DeviceOrientationEvent) => {
+        if (isMotionPaused()) return;
         if (e.gamma === null || e.beta === null || isTracking) return;
 
         if (baseGamma === null) baseGamma = e.gamma;
@@ -741,6 +749,25 @@ const { ariaLabel = "Wireframe portrait of Rastko Andonov" } = Astro.props;
         gyroActive = true;
         startLoop();
       };
+
+      const pauseObserver = new MutationObserver(() => {
+        if (isMotionPaused()) {
+          if (rafId !== undefined) {
+            window.cancelAnimationFrame(rafId);
+            rafId = undefined;
+          }
+        } else {
+          if (!isTouchDevice && !isTracking && !gyroActive) {
+            targetX = 0;
+            targetY = 0;
+          }
+          startLoop();
+        }
+      });
+      pauseObserver.observe(trackScope, {
+        attributes: true,
+        attributeFilter: ["data-motion-paused"],
+      });
 
       const bindGyroscope = () => {
         window.addEventListener("deviceorientation", onDeviceOrientation, {
@@ -779,6 +806,7 @@ const { ariaLabel = "Wireframe portrait of Rastko Andonov" } = Astro.props;
         () => {
           if (rafId !== undefined) window.cancelAnimationFrame(rafId);
           window.removeEventListener("deviceorientation", onDeviceOrientation);
+          pauseObserver.disconnect();
         },
         { once: true },
       );
