@@ -135,7 +135,6 @@ import Layout from "../layouts/Layout.astro";
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    aspect-ratio: 1;
     padding: 0;
     border: 1px solid
       color-mix(in srgb, var(--primary) 42%, var(--border-subtle));
@@ -257,19 +256,18 @@ import Layout from "../layouts/Layout.astro";
     if (!hero || !canvas || hero.dataset.fireflyBound === "true") return;
     hero.dataset.fireflyBound = "true";
 
-    const toggleBtn = hero.querySelector<HTMLButtonElement>(
-      "[data-hero-motion-toggle]",
-    );
-
-    let isPaused = false;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const ac = new AbortController();
+    const { signal } = ac;
+    const toggleBtn = hero.querySelector<HTMLButtonElement>(
+      "[data-hero-motion-toggle]",
+    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
+    let isPaused = false;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -280,8 +278,7 @@ import Layout from "../layouts/Layout.astro";
     const getPalette = () => {
       const dark =
         document.documentElement.dataset.theme === "dark" ||
-        (!document.documentElement.dataset.theme &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
+        (!document.documentElement.dataset.theme && darkScheme.matches);
 
       return dark
         ? {
@@ -321,6 +318,16 @@ import Layout from "../layouts/Layout.astro";
 
     const particles: Firefly[] = [];
 
+    const stopLoop = () => {
+      if (rafId !== undefined) {
+        window.cancelAnimationFrame(rafId);
+        rafId = undefined;
+      }
+    };
+
+    const canAnimate = () =>
+      !signal.aborted && !reducedMotion.matches && isVisible && !isPaused;
+
     const resize = () => {
       const rect = hero.getBoundingClientRect();
       width = rect.width;
@@ -338,7 +345,7 @@ import Layout from "../layouts/Layout.astro";
     };
 
     const spawnBurst = (clientX: number, clientY: number) => {
-      if (prefersReducedMotion) return;
+      if (reducedMotion.matches) return;
       const rect = hero.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;
@@ -427,10 +434,18 @@ import Layout from "../layouts/Layout.astro";
         drawParticle(p, palette);
       }
 
-      if (!prefersReducedMotion && isVisible && !isPaused) {
+      if (canAnimate()) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         rafId = undefined;
+      }
+    };
+
+    const syncLoop = () => {
+      if (canAnimate() && rafId === undefined) {
+        rafId = window.requestAnimationFrame(tick);
+      } else if (!canAnimate()) {
+        stopLoop();
       }
     };
 
@@ -450,59 +465,70 @@ import Layout from "../layouts/Layout.astro";
       spawnBurst(e.clientX, e.clientY);
     };
 
-    hero.addEventListener("pointermove", onPointerMove, { passive: true });
-    hero.addEventListener("pointerleave", onPointerLeave);
-    hero.addEventListener("pointerdown", onPointerDown);
-
-    toggleBtn?.addEventListener("click", () => {
-      isPaused = !isPaused;
-      hero.dataset.motionPaused = String(isPaused);
-
-      toggleBtn.setAttribute("aria-pressed", String(isPaused));
-      toggleBtn.setAttribute(
-        "aria-label",
-        isPaused ? "Play hero animation" : "Pause hero animation",
-      );
-      toggleBtn.title = isPaused ? "Play animation" : "Pause animation";
-
-      if (
-        !isPaused &&
-        !prefersReducedMotion &&
-        isVisible &&
-        rafId === undefined
-      ) {
-        rafId = window.requestAnimationFrame(tick);
-      } else if (isPaused && rafId !== undefined) {
-        window.cancelAnimationFrame(rafId);
-        rafId = undefined;
-      }
+    hero.addEventListener("pointermove", onPointerMove, {
+      passive: true,
+      signal,
     });
+    hero.addEventListener("pointerleave", onPointerLeave, { signal });
+    hero.addEventListener("pointerdown", onPointerDown, { signal });
+
+    toggleBtn?.addEventListener(
+      "click",
+      () => {
+        isPaused = !isPaused;
+        hero.dataset.motionPaused = String(isPaused);
+
+        toggleBtn.setAttribute("aria-pressed", String(isPaused));
+        toggleBtn.setAttribute(
+          "aria-label",
+          isPaused ? "Play hero animation" : "Pause hero animation",
+        );
+        toggleBtn.title = isPaused ? "Play animation" : "Pause animation";
+        syncLoop();
+      },
+      { signal },
+    );
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
-      if (prefersReducedMotion) tick();
+      if (reducedMotion.matches || isPaused) tick();
     });
     resizeObserver.observe(hero);
 
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
-      if (
-        isVisible &&
-        !prefersReducedMotion &&
-        !isPaused &&
-        rafId === undefined
-      ) {
-        rafId = window.requestAnimationFrame(tick);
-      } else if (!isVisible && rafId !== undefined) {
-        window.cancelAnimationFrame(rafId);
-        rafId = undefined;
-      }
+      syncLoop();
     });
-
     intersectionObserver.observe(hero);
 
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (document.hidden) {
+          stopLoop();
+        } else {
+          isVisible = true;
+          syncLoop();
+        }
+      },
+      { signal },
+    );
+
+    reducedMotion.addEventListener(
+      "change",
+      () => {
+        if (reducedMotion.matches) {
+          stopLoop();
+          tick();
+        } else {
+          syncLoop();
+        }
+      },
+      { signal },
+    );
+
     resize();
-    if (prefersReducedMotion) {
+    if (reducedMotion.matches) {
       tick();
     } else {
       rafId = window.requestAnimationFrame(tick);
@@ -511,9 +537,11 @@ import Layout from "../layouts/Layout.astro";
     document.addEventListener(
       "astro:before-swap",
       () => {
-        if (rafId !== undefined) window.cancelAnimationFrame(rafId);
+        stopLoop();
         resizeObserver.disconnect();
         intersectionObserver.disconnect();
+        ac.abort();
+        delete hero.dataset.fireflyBound;
       },
       { once: true },
     );
