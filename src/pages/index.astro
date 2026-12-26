@@ -1,70 +1,344 @@
 ---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import WireframePortrait from "../components/WireframePortrait.astro";
 import Layout from "../layouts/Layout.astro";
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  "../portfolio/screenshots/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
+
+function getScreenshot(id: string) {
+  const base = id.replace(/\.[^.]+$/, "");
+  return Object.entries(screenshots).find(([path]) =>
+    path.includes(`/${base}-screenshot.`),
+  )?.[1].default;
+}
+
+const projects = (await getCollection("portfolio")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featuredProject =
+  projects.find((p) => p.data.featured === true) ?? projects[0];
+const featuredShot = featuredProject
+  ? getScreenshot(featuredProject.id)
+  : undefined;
+
+const posts = (
+  await getCollection("blog", ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true,
+  )
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const latestPost = posts[0];
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+
+const quickLinks = [
+  {
+    title: "Services",
+    href: "/services",
+    description:
+      "Full-stack web applications, Go backends, CLI tools, and accessible interfaces.",
+  },
+  {
+    title: "Resume",
+    href: "/resume",
+    description:
+      "Experience, core technical stack, engineering background, and education.",
+  },
+  {
+    title: "About",
+    href: "/about",
+    description:
+      "How I approach software craft, open-source tooling, and life outside the terminal.",
+  },
+  {
+    title: "Contact",
+    href: "/contact",
+    description:
+      "Interested in working together or discussing a build? Reach out directly.",
+  },
+];
+
+const statusText = "Ship fast web apps, Go services &amp; CLI tools";
 ---
 
 <Layout title="Rastko Andonov — Full-Stack Developer">
   <section class="home-page container" aria-labelledby="hero-heading">
-    <div class="hero-card" data-firefly-hero>
-      <canvas class="firefly-canvas" aria-hidden="true"></canvas>
+    <!-- Hero + Tagline -->
+    <div class="hero-section">
+      <div class="hero-card" data-firefly-hero>
+        <canvas class="firefly-canvas" aria-hidden="true"></canvas>
 
-      <div class="hero-copy">
-        <div class="hero-heading-group">
-          <h1
-            id="hero-heading"
-            class="page-title page-title--wipe page-title--rule"
-          >
-            Hi! I'm Rastko!
-          </h1>
-
-          <button
-            type="button"
-            class="hero-motion-toggle"
-            data-hero-motion-toggle
-            aria-pressed="false"
-            aria-label="Pause hero animation"
-            title="Pause animation"
-          >
-            <!-- Pause Icon (shown while playing) -->
-            <svg
-              data-icon-pause
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+        <div class="hero-copy">
+          <div class="hero-heading-group">
+            <h1
+              id="hero-heading"
+              class="page-title page-title--wipe page-title--rule"
             >
-              <rect x="6" y="4" width="4" height="16" rx="1" />
-              <rect x="14" y="4" width="4" height="16" rx="1" />
-            </svg>
+              Hi! I'm Rastko!
+            </h1>
 
-            <!-- Play Icon (shown while paused) -->
-            <svg
-              data-icon-play
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+            <button
+              type="button"
+              class="hero-motion-toggle"
+              data-hero-motion-toggle
+              aria-pressed="false"
+              aria-label="Pause hero animation"
+              title="Pause animation"
             >
-              <polygon points="7 4 20 12 7 20 7 4" />
-            </svg>
-          </button>
+              <!-- Pause Icon (shown while playing) -->
+              <svg
+                data-icon-pause
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+
+              <!-- Play Icon (shown while paused) -->
+              <svg
+                data-icon-play
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polygon points="7 4 20 12 7 20 7 4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <WireframePortrait />
         </div>
       </div>
 
-      <div class="hero-portrait">
-        <WireframePortrait />
+      <div class="hero-tagline-wrap">
+        <p class="hero-tagline">
+          Full-Stack Developer. Building for the Web &amp; Beyond.
+        </p>
       </div>
     </div>
+
+    <!-- Featured Project Section -->
+    {featuredProject && (
+      <section class="home-section" aria-labelledby="featured-section-heading">
+        <header class="section-header">
+          <h2 id="featured-section-heading" class="section-title">
+            Featured Project
+          </h2>
+          <a href="/portfolio" class="section-link">
+            All projects &rarr;
+          </a>
+        </header>
+
+        <article
+          class:list={[
+            "spotlight-card",
+            "spotlight-card--project",
+            { "spotlight-card--has-media": Boolean(featuredShot) },
+          ]}
+        >
+          {featuredShot && (
+            <a
+              href={`/portfolio/${featuredProject.id}`}
+              class="spotlight-media"
+              aria-label={`View ${featuredProject.data.title} case study`}
+            >
+              <Image
+                src={featuredShot}
+                alt={`${featuredProject.data.title} interface screenshot`}
+                widths={[640, 1080]}
+                sizes="(min-width: 56rem) 34rem, 100vw"
+                loading="eager"
+              />
+            </a>
+          )}
+
+          <div class="spotlight-content">
+            <div class="spotlight-body">
+              <h3 class="card-title">
+                <a
+                  href={`/portfolio/${featuredProject.id}`}
+                  class="card-title-link"
+                >
+                  {featuredProject.data.title}
+                </a>
+              </h3>
+
+              <p class="card-summary">{featuredProject.data.summary}</p>
+
+              <ul
+                class="tech-tags"
+                aria-label={`Technologies used in ${featuredProject.data.title}`}
+              >
+                {featuredProject.data.stack.map((tech: string) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </div>
+
+            <footer class="card-footer">
+              <a href={`/portfolio/${featuredProject.id}`} class="read-more">
+                Case study &rarr;
+              </a>
+
+              <div class="external-links">
+                {featuredProject.data.demoUrl && (
+                  <a
+                    href={featuredProject.data.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Live demo for ${featuredProject.data.title}`}
+                  >
+                    Live Demo
+                  </a>
+                )}
+                <a
+                  href={featuredProject.data.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`GitHub repository for ${featuredProject.data.title}`}
+                >
+                  GitHub
+                </a>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </section>
+    )}
+
+    <!-- Asymmetric Bento Split: Latest Post + 2x2 Section Links -->
+    <div class="bento-split">
+      <section
+        class="home-section"
+        aria-labelledby="latest-post-section-heading"
+      >
+        <header class="section-header">
+          <h2 id="latest-post-section-heading" class="section-title">
+            Latest Post
+          </h2>
+          <a href="/blog" class="section-link">
+            All posts &rarr;
+          </a>
+        </header>
+
+        {latestPost ? (
+          <article class="spotlight-card spotlight-card--post">
+            <div class="spotlight-body">
+              <div class="post-meta">
+                <time
+                  class="post-date"
+                  datetime={latestPost.data.pubDate.toISOString()}
+                >
+                  {formatDate(latestPost.data.pubDate)}
+                </time>
+                {latestPost.data.draft && (
+                  <span class="draft-badge">Draft</span>
+                )}
+              </div>
+
+              <h3 class="card-title">
+                <a href={`/blog/${latestPost.id}`} class="card-title-link">
+                  {latestPost.data.title}
+                </a>
+              </h3>
+
+              <p class="card-summary">{latestPost.data.summary}</p>
+
+              {latestPost.data.tags.length > 0 && (
+                <ul
+                  class="post-tags"
+                  aria-label={`Tags for ${latestPost.data.title}`}
+                >
+                  {latestPost.data.tags.map((tag: string) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <footer class="card-footer">
+              <a href={`/blog/${latestPost.id}`} class="read-more">
+                Read article &rarr;
+              </a>
+            </footer>
+          </article>
+        ) : (
+          <article class="spotlight-card spotlight-card--empty">
+            <div class="spotlight-body">
+              <h3 class="card-title">First posts are in the works</h3>
+              <p class="card-summary">
+                Notes on full-stack architecture, Go, and developer tooling are
+                coming soon.
+              </p>
+            </div>
+          </article>
+        )}
+      </section>
+
+      <section class="home-section" aria-labelledby="explore-section-heading">
+        <header class="section-header">
+          <h2 id="explore-section-heading" class="section-title">
+            Explore
+          </h2>
+        </header>
+
+        <nav class="nav-grid" aria-label="Explore site sections">
+          {quickLinks.map((item) => (
+            <a href={item.href} class="nav-card">
+              <div class="nav-card-header">
+                <h3 class="nav-card-title">{item.title}</h3>
+                <span class="nav-card-arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </div>
+              <p class="nav-card-desc">{item.description}</p>
+            </a>
+          ))}
+        </nav>
+      </section>
+    </div>
+
+    <!-- Compact Terminal Status Bar -->
+    <aside class="status-bar" aria-label="Current status and local time">
+      <div class="status-item">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-prompt" aria-hidden="true">
+          ~$
+        </span>
+        <span class="status-text">{statusText}</span>
+      </div>
+
+      <div class="status-meta">
+        <span>Sombor, RS</span>
+        <span aria-hidden="true">·</span>
+        <time data-local-clock>CET</time>
+      </div>
+    </aside>
   </section>
 </Layout>
 
@@ -74,7 +348,14 @@ import Layout from "../layouts/Layout.astro";
     flex-direction: column;
     gap: var(--space-l);
     padding-top: 0;
-    padding-bottom: var(--space-m);
+    padding-bottom: var(--space-xl);
+  }
+
+  /* Hero + Tagline */
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
   }
 
   .hero-card {
@@ -94,7 +375,6 @@ import Layout from "../layouts/Layout.astro";
         color-mix(in srgb, var(--accent) 8%, transparent) 0%,
         transparent 70%
       );
-    /* Softly dissolve all four edges into --bg-color */
     -webkit-mask-image:
       linear-gradient(
         to bottom,
@@ -232,6 +512,421 @@ import Layout from "../layouts/Layout.astro";
     width: 100%;
     height: 100%;
     pointer-events: none;
+  }
+
+  .hero-tagline-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-tagline {
+    color: var(--text-primary);
+    font-size: var(--fs-1);
+    text-align: center;
+  }
+
+  /* Section Headers */
+  .home-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  .section-title {
+    color: var(--text-primary);
+    font-size: var(--fs-1);
+    line-height: 1.2;
+  }
+
+  .section-link {
+    color: var(--link);
+    font-size: var(--fs--1);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .section-link:hover {
+    color: var(--color-state-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Spotlight Cards */
+  .spotlight-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+    transition: border-color 180ms ease;
+  }
+
+  .spotlight-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
+  }
+
+  .spotlight-card--empty {
+    border-style: dashed;
+  }
+
+  @media (min-width: 56rem) {
+    .spotlight-card--has-media {
+      display: grid;
+      grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+
+  .spotlight-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--primary) 22%, var(--border-subtle));
+    background: var(--surface-1);
+  }
+
+  @media (min-width: 56rem) {
+    .spotlight-media {
+      aspect-ratio: auto;
+      height: 100%;
+      border-right: 1px solid
+        color-mix(in srgb, var(--primary) 22%, var(--border-subtle));
+      border-bottom: none;
+    }
+  }
+
+  .spotlight-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .spotlight-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spotlight-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs-s);
+    padding: var(--space-m);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .post-date {
+    color: var(--text-muted);
+    font-size: var(--fs--1);
+  }
+
+  .draft-badge {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent-border) 45%, transparent);
+    border-radius: 999px;
+    background: var(--accent-subtle);
+    color: var(--accent-text);
+    font-size: var(--fs--2);
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-size: var(--fs-2);
+    line-height: 1.15;
+  }
+
+  .spotlight-card--post .card-title {
+    font-size: var(--fs-1);
+    line-height: 1.25;
+  }
+
+  .card-title-link {
+    color: var(--primary-text);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .card-title-link:hover,
+  .card-title-link:focus-visible {
+    color: var(--color-state-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .card-summary {
+    max-width: 68ch;
+    color: var(--text-secondary);
+    font-size: var(--fs--1);
+  }
+
+  .spotlight-card--project .card-summary {
+    font-size: var(--fs-0);
+  }
+
+  .tech-tags {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    margin-top: auto;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .tech-tags li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-3xs);
+    background: var(--surface-1);
+    color: var(--text-secondary);
+    font-size: var(--fs--2);
+    font-weight: 600;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    margin-top: auto;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .post-tags li {
+    font-size: var(--fs--2);
+    color: var(--text-muted);
+  }
+
+  .post-tags li::before {
+    content: "#";
+    margin-right: 0.1rem;
+    color: var(--accent-text);
+  }
+
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-m);
+    border-top: 1px solid
+      color-mix(in srgb, var(--primary) 22%, var(--border-subtle));
+    font-size: var(--fs--1);
+  }
+
+  .read-more {
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .read-more:hover {
+    color: var(--color-state-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .external-links {
+    display: flex;
+    gap: var(--space-s);
+  }
+
+  .external-links a {
+    color: var(--text-secondary);
+    text-underline-offset: 0.2em;
+  }
+
+  .external-links a:hover {
+    color: var(--color-state-hover);
+  }
+
+  /* Asymmetric Bento Split */
+  .bento-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: stretch;
+  }
+
+  @media (min-width: 56rem) {
+    .bento-split {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-m);
+    }
+  }
+
+  /* 2x2 Navigation Grid */
+  .nav-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
+
+  @media (min-width: 36rem) {
+    .nav-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .nav-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+    border: 1px solid
+      color-mix(in srgb, var(--primary) 28%, var(--border-subtle));
+    border-radius: var(--space-2xs);
+    background: var(--surface-2);
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .nav-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border-subtle));
+    background: color-mix(in srgb, var(--primary) 4%, var(--surface-2));
+  }
+
+  .nav-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  .nav-card-title {
+    color: var(--primary-text);
+    font-size: var(--fs-1);
+    line-height: 1.2;
+    transition: color 180ms ease;
+  }
+
+  .nav-card:hover .nav-card-title {
+    color: var(--color-state-hover);
+  }
+
+  .nav-card-arrow {
+    color: var(--link);
+    font-size: var(--fs-1);
+    font-weight: 600;
+    transition:
+      transform 180ms ease,
+      color 180ms ease;
+  }
+
+  .nav-card:hover .nav-card-arrow {
+    color: var(--color-state-hover);
+    transform: translateX(3px);
+  }
+
+  .nav-card-desc {
+    color: var(--text-secondary);
+    font-size: var(--fs--1);
+  }
+
+  /* Compact Terminal Status Bar */
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--space-2xs);
+    background: var(--surface-1);
+    color: var(--text-secondary);
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      monospace;
+    font-size: var(--fs--2);
+  }
+
+  .status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-width: 0;
+  }
+
+  .status-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-state-success);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-state-success) 20%, transparent);
+    animation: status-pulse 2.8s ease-in-out infinite;
+  }
+
+  .status-prompt {
+    color: var(--primary-text);
+    font-weight: 700;
+  }
+
+  .status-text {
+    color: var(--text-primary);
+  }
+
+  .status-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @keyframes status-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spotlight-card,
+    .section-link,
+    .card-title-link,
+    .nav-card,
+    .nav-card-title,
+    .nav-card-arrow {
+      transition: none;
+      transform: none;
+    }
+
+    .status-dot {
+      animation: none;
+    }
   }
 </style>
 
@@ -546,7 +1241,39 @@ import Layout from "../layouts/Layout.astro";
       { once: true },
     );
   }
+  function initLocalClock() {
+    const clockEl =
+      document.querySelector<HTMLTimeElement>("[data-local-clock]");
+    if (!clockEl || clockEl.dataset.clockBound === "true") return;
+    clockEl.dataset.clockBound = "true";
+
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Europe/Belgrade",
+      timeZoneName: "short",
+    });
+
+    const update = () => {
+      clockEl.textContent = formatter.format(new Date());
+    };
+
+    update();
+    const timerId = window.setInterval(update, 15_000);
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        window.clearInterval(timerId);
+        delete clockEl.dataset.clockBound;
+      },
+      { once: true },
+    );
+  }
 
   initFireflyHero();
   document.addEventListener("astro:page-load", initFireflyHero);
+
+  initLocalClock();
+  document.addEventListener("astro:page-load", initLocalClock);
 </script>
