@@ -26,11 +26,12 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
           <nav aria-label="Main navigation">
             <ul class="nav-list">
               {NAV_ITEMS.map(({ label, href }) => {
+                const normalizedHref = href.replace(/\/$/, "") || "/";
                 const isActive =
-                  href === "/"
+                  normalizedHref === "/"
                     ? currentPath === "/"
-                    : currentPath === href ||
-                      currentPath.startsWith(`${href}/`);
+                    : currentPath === normalizedHref ||
+                      currentPath.startsWith(`${normalizedHref}/`);
 
                 return (
                   <li>
