@@ -1,11 +1,6 @@
 /* Declare layer priority order up front (lowest -> highest) */
 @layer reset, tokens, base, components, utilities;
 
-/* Cross-document view transition opt-in (must stay top-level, outside @layer/@media) */
-@view-transition {
-  navigation: auto;
-}
-
 /* Reset Layer */
 @layer reset {
   *,
