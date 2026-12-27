@@ -1,43 +1,51 @@
-# Astro Starter Kit: Minimal
+# Rastko Andonov — Personal Website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+An editorial-style personal portfolio and writing site built with **Astro**, focusing on zero-JS server rendering where possible, performance, clean typography, and minimal third-party dependencies.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Highlights
 
-## 🚀 Project Structure
+- **Interactive Hero (`src/pages/index.astro`):** Firefly canvas with pointer attraction, click bursts, pause/play state, and a 3D-projected `WireframePortrait.astro` rig with `AbortController` teardown and `prefers-reduced-motion` support.
+- **Content Collections (`src/content.config.ts`):** Schema-backed `portfolio` (`src/portfolio/`) and `blog` (`src/blog/`) collections using `astro:content` and `glob` loaders, with production draft filtering (`import.meta.env.PROD`).
+- **Editorial Design System:** Vanilla CSS organized into `reset`, `tokens`, `base`, `components`, and `utilities` cascade layers, fluid spacing/type tokens, `--surface-2` cards, and hairline dividers.
+- **Footer Easter Egg (`src/components/Footer.astro`):** Home-page beaver runner sprite triggered once via `IntersectionObserver`, using container-query travel (`100cqw`), `steps(6)` frame animation, and `prefers-reduced-motion` cleanup.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+├── astro.config.mjs
+└── src/
+    ├── assets/
+    ├── blog/
+    ├── components/
+    │   ├── Header.astro
+    │   ├── Footer.astro
+    │   └── WireframePortrait.astro
+    ├── data/
+    │   └── navigation.ts
+    ├── layouts/
+    │   ├── Layout.astro
+    │   ├── PostLayout.astro
+    │   └── ProjectLayout.astro
+    ├── pages/
+    │   ├── blog/
+    │   ├── portfolio/
+    │   └── index.astro
+    ├── portfolio/
+    ├── styles/
+    │   └── global.css
+    └── content.config.ts
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Running Locally
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+If you want to inspect the animations, test view transitions, or verify a build locally:
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm install
+npm run dev
+npm run build
+```
 
-## 🧞 Commands
+## License & Reuse
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The source code is open for reference and reuse under the repository license. Personal writing, project entries, and biographical details in `src/blog/` and `src/portfolio/` belong to Rastko Andonov and are not intended to be republished as-is.
