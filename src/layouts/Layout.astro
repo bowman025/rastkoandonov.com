@@ -38,6 +38,12 @@ const canonicalURL = Astro.site
 
     <title>{title}</title>
 
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+
     <script is:inline>
       const getThemePreference = () => {
         const saved = localStorage.getItem("theme");
